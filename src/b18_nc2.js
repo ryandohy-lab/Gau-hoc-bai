@@ -460,3 +460,8 @@ VL("g12");
 M("Khi phát hiện trẻ em bị bạo hành, trách nhiệm của mọi người là",["báo ngay cho cơ quan chức năng hoặc tổng đài 111","im lặng vì không phải việc của mình","quay video đăng mạng","đánh lại người bạo hành"],1);
 V("Trường tổ chức buổi học kĩ năng phòng chống xâm hại. Đây là việc thực hiện trách nhiệm của",["nhà trường trong bảo vệ trẻ em","chỉ gia đình","chỉ công an","không ai"],1);
 T("Bổn phận và trách nhiệm:",["+Trẻ em có bổn phận học tập, rèn luyện đạo đức.","+Gia đình tạo điều kiện để trẻ được học tập, vui chơi.","-Chỉ nhà nước có trách nhiệm thực hiện quyền trẻ em.","+Trẻ em cần biết tự bảo vệ và tìm người tin cậy khi gặp nguy hiểm."],1);
+
+/* Bổ sung GDCD bài 4 cho đủ đề 20 câu */
+VL("g4");
+M("Câu tục ngữ nào khuyên con người tôn trọng sự thật?",["Mất lòng trước, được lòng sau","Ăn quả nhớ kẻ trồng cây","Có công mài sắt, có ngày nên kim","Một cây làm chẳng nên non"]);
+M("Trong giờ kiểm tra, Hùng thấy bạn ngồi bên quay cóp. Cô giáo hỏi cả lớp có ai thấy bạn nào vi phạm không. Cách ứng xử thể hiện tôn trọng sự thật là",["Hùng nói đúng sự việc với cô một cách bình tĩnh, sau đó góp ý riêng với bạn","Hùng im lặng vì sợ mất lòng bạn","Hùng nói dối là không thấy gì","Hùng bịa thêm chuyện để bạn bị phạt nặng"],1);
