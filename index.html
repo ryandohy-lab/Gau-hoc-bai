@@ -4761,6 +4761,420 @@ T("Bổn phận và trách nhiệm:",["+Trẻ em có bổn phận học tập, r
 VL("g4");
 M("Câu tục ngữ nào khuyên con người tôn trọng sự thật?",["Mất lòng trước, được lòng sau","Ăn quả nhớ kẻ trồng cây","Có công mài sắt, có ngày nên kim","Một cây làm chẳng nên non"]);
 M("Trong giờ kiểm tra, Hùng thấy bạn ngồi bên quay cóp. Cô giáo hỏi cả lớp có ai thấy bạn nào vi phạm không. Cách ứng xử thể hiện tôn trọng sự thật là",["Hùng nói đúng sự việc với cô một cách bình tĩnh, sau đó góp ý riêng với bạn","Hùng im lặng vì sợ mất lòng bạn","Hùng nói dối là không thấy gì","Hùng bịa thêm chuyện để bạn bị phạt nặng"],1);
+/* ===== ĐỀ CƯƠNG CUỐI KÌ I – LỊCH SỬ & ĐỊA LÍ 6 (THCS Nguyễn Du, năm học 2026 – 2027) =====
+   CK(...) = câu trong đề cương của trường; CM/CT/CS = câu soạn thêm bám đề cương (lv 1 = nâng cao, không đánh dấu).
+   Đáp án theo sách giáo khoa Kết nối tri thức. */
+function CK(q, o, a, keep) { _push({ t: "mc", q, o, a, src: "dc", ck: 1, keep: keep ? 1 : 0 }); }
+function CKT(q, st) { _push({ t: "tf", q, st: st.map((x) => [x.slice(1), x[0] === "+"]), src: "dc", ck: 1 }); }
+function CKS(q, a, h) { _push({ t: "sa", q, a: a.split("|"), h: h || "Ghi ngắn gọn", src: "dc", ck: 1 }); }
+function CM(q, o, lv) { _push({ t: "mc", q, o, a: 0, lv, ck: 1 }); }
+function CT(q, st, lv) { _push({ t: "tf", q, st: st.map((x) => [x.slice(1), x[0] === "+"]), lv, ck: 1 }); }
+function CS(q, a, h, lv) { if (typeof h === "number") { lv = h; h = ""; } const ans = a.split("|"); _push({ t: "sa", q, a: ans, h: h || (ans.every((x) => /^[\d.,]+$/.test(x)) ? "Chỉ ghi số" : "Ghi ngắn gọn"), lv, ck: 1 }); }
+
+/* ---------- PHÂN MÔN LỊCH SỬ ---------- */
+VL("s8");
+CK("Theo chế độ Vác-na, xã hội Ấn Độ cổ đại có bao nhiêu đẳng cấp?",["1 đẳng cấp.","2 đẳng cấp.","3 đẳng cấp.","4 đẳng cấp."],3,1);
+CK("Theo chế độ Vác-na, đẳng cấp nào đứng đầu trong xã hội Ấn Độ cổ đại?",["Bra-man.","Ksa-tri-a.","Vai-si-a.","Su-đra."],0,1);
+CK("Theo chế độ Vác-na, đẳng cấp Ksa-tri-a trong xã hội Ấn Độ cổ đại gồm những thành phần nào?",["Những người làm nghề thủ công và buôn bán.","Những người làm nghề nông và chăn nuôi.","Tăng lữ, những người lo việc cúng tế.","Vương công, quý tộc."],3,1);
+CK("Theo chế độ Vác-na, đẳng cấp nào thấp nhất trong bốn đẳng cấp của xã hội Ấn Độ cổ đại?",["Bra-man.","Ksa-tri-a.","Vai-si-a.","Su-đra."],3,1);
+CK("Hai tôn giáo nào dưới đây được ra đời ở Ấn Độ?",["Phật giáo và Hin-đu giáo.","Thiên Chúa giáo và Hồi giáo.","Nho giáo và Đạo giáo.","Hồi giáo và Ki-tô giáo."],0);
+CK("Chữ viết nào dưới đây được sử dụng phổ biến ở Ấn Độ cổ đại?",["Chữ La-tinh.","Chữ Phạn.","Chữ tượng hình.","Chữ Hán."],1);
+CK("Hai bộ sử thi nổi tiếng của Ấn Độ cổ đại là",["I-li-át và Ô-đi-xê.","Ra-ma-ya-na và Ma-ha-bha-ra-ta.","Thần khúc và Đôn Ki-hô-tê.","Tam quốc diễn nghĩa và Tây du ký."],1);
+CK("Trên lĩnh vực toán học, người Ấn Độ cổ đại đã đạt được thành tựu nào?",["Phát minh ra hệ thống chữ cái La-tinh.","Sáng tạo ra số 0 và hệ thống chữ số tự nhiên.","Phát minh ra máy hơi nước.","Tìm ra định luật vạn vật hấp dẫn."],1);
+CK("Tác phẩm Ra-ma-ya-na và Ma-ha-bha-ra-ta thuộc thể loại văn học nào?",["Sử thi.","Truyện ngắn.","Truyền thuyết.","Văn xuôi."],0);
+CK("Công trình kiến trúc tiêu biểu nào dưới đây của Ấn Độ cổ đại gắn liền với Phật giáo?",["Đấu trường Cô-li-dê.","Đền Pác-tê-nông.","Đại bảo tháp San-chi.","Vạn Lý Trường Thành."],2);
+CM("Hai con sông lớn gắn liền với sự hình thành nền văn minh Ấn Độ cổ đại là",["Sông Ấn và sông Hằng","Hoàng Hà và Trường Giang","Sông Nin và sông Ơ-phrát","Sông Ti-gơ-rơ và sông Ơ-phrát"]);
+CM("Đẳng cấp Vai-si-a trong xã hội Ấn Độ cổ đại gồm những người nào?",["Nông dân, thợ thủ công, thương nhân","Tăng lữ lo việc cúng tế","Vương công, quý tộc","Người lệ thuộc, nô lệ"]);
+CM("Người sáng lập ra đạo Phật ở Ấn Độ cổ đại là",["Thích Ca Mâu Ni (Tất-đạt-đa Gô-ta-ma)","Khổng Tử","Ac-si-mét","A-sô-ca"]);
+CM("Theo chế độ Vác-na, những người thuộc đẳng cấp sau phải phục tùng đẳng cấp trước. Điều này cho thấy xã hội Ấn Độ cổ đại",["có sự phân biệt đẳng cấp rất sâu sắc","hoàn toàn bình đẳng giữa mọi người","không có người giàu và người nghèo","do nông dân nắm quyền cai trị"],1);
+CM("Hệ thống chữ số và số 0 của người Ấn Độ cổ đại có ý nghĩa như thế nào đối với ngày nay?",["Là cơ sở của hệ chữ số mà thế giới đang sử dụng phổ biến","Chỉ được dùng trong các ngôi chùa","Đã bị lãng quên hoàn toàn","Chỉ dùng để ghi chép kinh Phật"],1);
+CT("Về chế độ Vác-na ở Ấn Độ cổ đại:",["+a) Bra-man là đẳng cấp cao nhất, gồm những người lo việc tôn giáo.","+b) Su-đra là đẳng cấp thấp nhất, chịu nhiều thiệt thòi.","-c) Mọi người được tự do chuyển từ đẳng cấp này sang đẳng cấp khác.","+d) Chế độ Vác-na phản ánh sự phân biệt sâu sắc trong xã hội."]);
+CT("Về thành tựu văn hóa Ấn Độ cổ đại:",["+a) Chữ Phạn là chữ viết phổ biến ở Ấn Độ cổ đại.","-b) Ấn Độ là quê hương của Nho giáo và Đạo giáo.","+c) Người Ấn Độ cổ đại sáng tạo ra số 0.","+d) Đại bảo tháp San-chi là công trình kiến trúc gắn với Phật giáo."]);
+CS("Đẳng cấp cao nhất trong chế độ Vác-na của Ấn Độ cổ đại là đẳng cấp nào?","Bra-man|braman|bra man");
+
+VL("s9");
+CK("Công trình kiến trúc phòng thủ nào dưới đây được xây dựng bởi nhiều triều đại phong kiến Trung Quốc?",["Vạn Lý Trường Thành.","Đấu trường Cô-li-dê.","Đại bảo tháp San-chi.","Đền Pác-tê-nông."],0);
+CK("Dưới thời nhà Thương, Trung Quốc đã đạt được những thành tựu nào dưới đây?",["Chế tạo máy hơi nước và xây dựng đường sắt.","Phát minh ra điện thoại và sử dụng nó.","Chế tạo ô tô và đóng tàu chạy bằng máy.","Biết luyện kim, làm đồ đồng và có chữ viết."],3,1);
+CK("Tác phẩm sử học nổi tiếng của Trung Quốc thời cổ đại là",["I-li-át.","Sử kí.","Ra-ma-ya-na.","Ô-đi-xê."],1);
+CK("Trong lĩnh vực y học, người Trung Quốc cổ đại đã đạt được thành tựu nổi bật nào dưới đây?",["Biết sử dụng thuốc và chữa bệnh bằng phương pháp châm cứu.","Phát minh ra máy chụp X-quang.","Chế tạo ra kính hiển vi điện tử.","Phát minh ra thuốc kháng sinh."],0);
+CK("Một trong những chữ viết cổ của người Trung Quốc là",["Chữ Bra-mi.","Chữ giáp cốt.","Chữ Phạn.","Chữ La-tinh."],1);
+CM("Hai con sông lớn gắn liền với nền văn minh Trung Quốc cổ đại là",["Hoàng Hà và Trường Giang","Sông Ấn và sông Hằng","Sông Nin và sông Ti-gơ-rơ","Sông Mê Công và sông Hồng"]);
+CM("Người thống nhất Trung Quốc vào năm 221 TCN là",["Tần Thủy Hoàng","Lưu Bang","Khổng Tử","Tư Mã Thiên"]);
+CM("Chữ giáp cốt của người Trung Quốc cổ đại được khắc trên",["Mai rùa, xương thú","Giấy pa-pi-rút","Đất sét ướt","Lá cây bối"]);
+CM("Tác giả của bộ Sử kí là",["Tư Mã Thiên","Khổng Tử","Tần Thủy Hoàng","Lão Tử"]);
+CM("Phù sa của sông Hoàng Hà và Trường Giang bồi đắp nên đồng bằng rộng lớn. Điều này giúp cư dân Trung Quốc cổ đại sớm phát triển",["nông nghiệp trồng trọt","nghề đánh cá biển xa","buôn bán đường biển là chủ yếu","chăn nuôi tuần lộc"]);
+CM("Vì sao Hoàng Hà vừa được coi là “niềm kiêu hãnh” vừa là “nỗi buồn” của nhân dân Trung Quốc?",["Phù sa bồi đắp đồng bằng màu mỡ nhưng lũ lụt thường xuyên gây thiệt hại","Sông chảy qua sa mạc nên không có nước","Sông quá nhỏ, không đi lại được","Sông chỉ chảy qua vùng núi cao"],1);
+CM("Điểm giống nhau về điều kiện tự nhiên giữa Ấn Độ và Trung Quốc cổ đại là",["Đều có những dòng sông lớn bồi đắp nên đồng bằng phù sa màu mỡ","Đều có nhiều núi đá, đất đai khô cằn","Đều nằm trên bán đảo có nhiều hải cảng tốt","Đều là sa mạc rộng lớn"],1);
+CT("Về Trung Quốc thời cổ đại:",["+a) Lưu vực Hoàng Hà và Trường Giang có đồng bằng rộng lớn, màu mỡ.","+b) Chữ giáp cốt là một trong những chữ viết cổ của người Trung Quốc.","-c) Vạn Lý Trường Thành là công trình gắn liền với Phật giáo.","+d) Người Trung Quốc cổ đại biết chữa bệnh bằng châm cứu."]);
+CT("Đọc thông tin: “Hoàng Hà mang nhiều phù sa, bồi đắp nên đồng bằng Hoa Bắc rộng lớn, nhưng cũng thường xuyên gây lũ lụt.”",["+a) Phù sa của Hoàng Hà tạo điều kiện cho nông nghiệp phát triển.","+b) Lũ lụt của Hoàng Hà gây nhiều thiệt hại cho cư dân.","-c) Hoàng Hà chỉ mang lại khó khăn, không đem lại lợi ích nào.","+d) Muốn sản xuất ổn định, cư dân phải đắp đê, làm thủy lợi."],1);
+CS("Ai là người thống nhất Trung Quốc vào năm 221 TCN?","Tần Thủy Hoàng|tan thuy hoang|Doanh Chính");
+
+VL("s10");
+CK("Những đặc điểm tự nhiên nào dưới đây có tác động đến sự hình thành và phát triển của nền văn minh Hy Lạp và La Mã?",["Có nhiều đồng bằng rộng lớn, đất đai màu mỡ.","Có nhiều núi, biển và các hải cảng thuận lợi.","Có nhiều sa mạc rộng lớn và khí hậu khô hạn.","Có nhiều sông lớn với nguồn nước dồi dào."],1);
+CK("Điều kiện tự nhiên của Hy Lạp cổ đại không thuận lợi cho hoạt động kinh tế nào sau đây?",["Buôn bán đường biển.","Đánh bắt cá.","Giao lưu hàng hải.","Trồng lúa nước trên những đồng bằng rộng lớn."],3,1);
+CK("Biển và các hải cảng có vai trò như thế nào đối với Hy Lạp và La Mã cổ đại?",["Tạo điều kiện phát triển giao thông đường bộ.","Giúp phát triển nông nghiệp trồng lúa nước.","Tạo điều kiện phát triển thương mại.","Giúp hạn chế hoạt động trao đổi hàng hóa."],2);
+CK("Hoạt động kinh tế nào có điều kiện phát triển thuận lợi nhờ vị trí tiếp giáp với biển của Hy Lạp và La Mã cổ đại?",["Buôn bán đường biển.","Trồng lúa nước.","Khai thác rừng nhiệt đới.","Chăn nuôi tuần lộc."],0);
+CK("Nhờ có nhiều hải cảng và điều kiện thuận lợi về biển đảo, cư dân Hy Lạp và La Mã cổ đại đã",["hạn chế giao lưu với các nền văn minh khác.","phát triển mạnh hoạt động hàng hải và thương mại.","chỉ tập trung phát triển nông nghiệp.","không cần trao đổi hàng hóa với bên ngoài."],1);
+CKT("Đọc đoạn văn: “Vùng đất của Hy Lạp cổ đại lớn hơn nước Hy Lạp ngày nay rất nhiều với trung tâm nằm ở phía nam bán đảo Ban-căng. Địa hình bị chia cắt thành nhiều vùng đồng bằng nhỏ hẹp bởi các dãy núi thấp chạy dài ra biển. Đất đai canh tác ít và không màu mỡ, chỉ thích hợp trồng các cây lâu năm như nho, ô liu… Bù lại, Hy Lạp có nhiều vũng, vịnh, thuận lợi cho việc thành lập những hải cảng. Ở đây còn có nhiều khoáng sản như đồng, vàng, bạc…”",["+a) Địa hình bị chia cắt thành nhiều đồng bằng nhỏ hẹp khiến việc giao lưu giữa các vùng ở Hy Lạp cổ đại gặp nhiều khó khăn.","-b) Đất đai ít màu mỡ đã tạo điều kiện thuận lợi để cư dân Hy Lạp cổ đại phát triển mạnh nghề trồng lúa nước.","+c) Có nhiều vũng, vịnh và hải cảng thuận lợi đã góp phần thúc đẩy cư dân Hy Lạp cổ đại phát triển hoạt động giao thương bằng đường biển.","+d) Đất đai ở Hy Lạp cổ đại thích hợp trồng các cây lâu năm như nho, ô liu."]);
+CKT("Đọc đoạn văn: “Từ thế kỉ VIII đến thế kỉ IV TCN, ở Hy Lạp hình thành hàng chục nhà nước nhỏ, được gọi là nhà nước thành bang (hay thị quốc). Mỗi thành bang có một thành thị làm trung tâm, xung quanh là vùng đất trồng trọt… A-ten là thành bang quan trọng nhất, tiêu biểu cho chế độ dân chủ ở Hy Lạp cổ đại. Để bảo vệ nền dân chủ và ngăn chặn những âm mưu đảo chính, “chế độ bỏ phiếu bằng vỏ sò” đã được thực hiện. Đến thế kỉ I TCN, Hy Lạp bị Đế quốc La Mã thôn tính.”",["+a) Sự hình thành nhiều nhà nước thành bang cho thấy Hy Lạp cổ đại không tồn tại một nhà nước thống nhất mà gồm nhiều nhà nước nhỏ.","+b) Việc thực hiện chế độ bỏ phiếu bằng vỏ sò ở A-ten nhằm bảo vệ nền dân chủ và ngăn chặn những âm mưu đảo chính.","-c) Mỗi thành bang Hy Lạp đều có chung một chính quyền trung ương đứng đầu, quản lí toàn bộ lãnh thổ Hy Lạp.","+d) A-ten là thành bang tiêu biểu cho chế độ dân chủ ở Hy Lạp cổ đại."]);
+CM("Trung tâm của Hy Lạp cổ đại nằm ở",["phía nam bán đảo Ban-căng","bán đảo I-ta-li-a","lưu vực sông Nin","lưu vực sông Hằng"]);
+CM("Thành bang tiêu biểu cho chế độ dân chủ ở Hy Lạp cổ đại là",["A-ten","Xpác-ta","Rô-ma","Ba-bi-lon"]);
+CM("Đất đai Hy Lạp cổ đại ít màu mỡ, chỉ thích hợp trồng các loại cây lâu năm như",["nho, ô liu","lúa nước, ngô","lúa mì, lúa mạch trên đồng bằng lớn","cà phê, cao su"]);
+CM("Bộ chữ cái mà người La Mã cổ đại hoàn thiện, ngày nay được dùng phổ biến trên thế giới là",["Chữ cái La-tinh","Chữ Phạn","Chữ giáp cốt","Chữ hình nêm"]);
+CM("Công trình kiến trúc nổi tiếng của La Mã cổ đại là",["Đấu trường Cô-li-dê","Đại bảo tháp San-chi","Kim tự tháp Kê-ốp","Vạn Lý Trường Thành"]);
+CM("Hai bộ sử thi I-li-át và Ô-đi-xê là thành tựu văn học của",["Hy Lạp cổ đại","Ấn Độ cổ đại","Trung Quốc cổ đại","Ai Cập cổ đại"]);
+CM("Vì sao cư dân Hy Lạp cổ đại phải đẩy mạnh buôn bán đường biển?",["Đất canh tác ít, không đủ lương thực nhưng lại có nhiều hải cảng thuận lợi","Vì đất đai rộng, màu mỡ nên thừa lúa gạo","Vì không có biển nên phải đi đường bộ","Vì sông lớn bồi đắp phù sa quanh năm"],1);
+CM("Điểm khác biệt cơ bản về điều kiện tự nhiên giữa Hy Lạp, La Mã với Ấn Độ, Trung Quốc cổ đại là",["Hy Lạp, La Mã nhiều núi, đất ít màu mỡ nhưng giáp biển; Ấn Độ, Trung Quốc có sông lớn và đồng bằng màu mỡ","Hy Lạp, La Mã có đồng bằng phù sa rộng lớn hơn","Ấn Độ, Trung Quốc có nhiều hải cảng hơn nên buôn bán biển là chính","Hai khu vực có điều kiện tự nhiên hoàn toàn giống nhau"],1);
+CT("Về Hy Lạp và La Mã cổ đại:",["+a) Hy Lạp và La Mã có nhiều vũng, vịnh thuận lợi lập hải cảng.","-b) Nông nghiệp trồng lúa nước là ngành kinh tế chủ yếu của Hy Lạp cổ đại.","+c) Hy Lạp bị Đế quốc La Mã thôn tính vào thế kỉ I TCN.","+d) Đấu trường Cô-li-dê là công trình kiến trúc của La Mã cổ đại."]);
+CS("Thành bang nào tiêu biểu cho chế độ dân chủ ở Hy Lạp cổ đại?","A-ten|aten|a ten|Athens");
+
+/* ---------- PHÂN MÔN ĐỊA LÍ ---------- */
+VL("d10");
+CK("Lớp vỏ Trái Đất tồn tại ở trạng thái nào?",["Rắn chắc.","Lỏng hoàn toàn.","Khí nóng.","Nóng chảy hoàn toàn."],0);
+CK("Lớp man-ti tồn tại ở trạng thái nào sau đây?",["Rắn chắc.","Lỏng đến rắn.","Quánh dẻo đến rắn.","Rắn đến lỏng."],2,1);
+CK("Trái Đất được cấu tạo bởi các lớp nào sau đây?",["Man-ti, vỏ Trái Đất và nhân trong.","Nhân (lõi), nhân ngoài, vỏ Trái Đất.","Vỏ Trái Đất, man-ti và nhân (lõi).","Vỏ lục địa, nhân (lõi) và man-ti."],2,1);
+CK("Trái Đất được cấu tạo bởi bao nhiêu lớp chính từ ngoài vào trong?",["2 lớp.","3 lớp.","4 lớp.","5 lớp."],1,1);
+CK("Nhiệt độ của nhân Trái Đất khoảng bao nhiêu?",["2000°C.","3000°C.","4000°C.","5000°C."],3,1);
+CK("Vỏ Trái Đất có độ dày khoảng bao nhiêu km?",["Dưới 70 km.","2900 km.","3900 km.","3400 km."],0,1);
+CK("Nhân Trái Đất có độ dày khoảng bao nhiêu km?",["Dưới 70 km.","2900 km.","3400 km.","3900 km."],2,1);
+CK("Lớp man-ti có độ dày khoảng bao nhiêu km?",["Dưới 70 km.","2900 km.","3400 km.","3900 km."],1,1);
+CM("Lớp nào của Trái Đất mỏng nhất nhưng là nơi tồn tại của sự sống và các hoạt động của con người?",["Vỏ Trái Đất","Man-ti","Nhân ngoài","Nhân trong"]);
+CM("Theo thứ tự từ ngoài vào trong, các lớp cấu tạo của Trái Đất là",["Vỏ Trái Đất – man-ti – nhân","Nhân – man-ti – vỏ Trái Đất","Man-ti – vỏ Trái Đất – nhân","Vỏ Trái Đất – nhân – man-ti"]);
+CM("Vỏ Trái Đất được cấu tạo bởi một số địa mảng lớn nằm kề nhau. Các mảng này",["di chuyển rất chậm, có thể tách xa nhau hoặc xô vào nhau","đứng yên tuyệt đối","di chuyển rất nhanh, mỗi ngày vài ki-lô-mét","chỉ có ở dưới đáy đại dương"]);
+CM("Càng vào sâu bên trong Trái Đất thì",["nhiệt độ và áp suất càng tăng","nhiệt độ càng giảm","áp suất càng giảm","nhiệt độ không thay đổi"],1);
+CT("Về cấu tạo của Trái Đất:",["+a) Vỏ Trái Đất là lớp mỏng nhất, ở trạng thái rắn chắc.","+b) Man-ti dày khoảng 2900 km, vật chất ở trạng thái quánh dẻo đến rắn.","-c) Nhân Trái Đất là lớp mỏng nhất và lạnh nhất.","+d) Nhiệt độ ở nhân Trái Đất có thể lên tới khoảng 5000°C."]);
+CS("Trái Đất được cấu tạo bởi mấy lớp chính?","3|ba");
+CS("Lớp man-ti dày khoảng bao nhiêu ki-lô-mét?","2900|2 900");
+
+VL("d11");
+CK("Nội sinh có tác động như thế nào với địa hình trên bề mặt Trái Đất?",["Làm địa hình mặt đất gồ ghề.","Phá huỷ địa hình bề mặt đất.","Bồi tụ, lấp đầy các vùng trũng.","Tạo ra các dạng địa hình nhỏ."],0);
+CK("Nội lực tạo ra hiện tượng nào sau đây?",["Động đất, núi lửa.","Sóng thần, xoáy nước.","Lũ lụt, sạt lở đất.","Phong hóa, xâm thực."],0);
+CK("Ngoại sinh là các quá trình xảy ra ở đâu?",["Bên trong Trái Đất.","Bên ngoài, trên bề mặt Trái Đất.","Trong lớp nhân Trái Đất.","Trong lớp man-ti."],1);
+CK("Ngoại sinh có tác động như thế nào?",["Nâng cao và làm biến dạng địa hình.","Phá vỡ, san bằng địa hình do nội sinh tạo nên.","Chỉ làm thay đổi nhiệt độ bề mặt Trái Đất.","Chỉ tạo ra các dãy núi cao, đồ sộ trên thế giới."],1);
+CKT("Đọc đoạn văn: “Trong quá trình di chuyển, các địa mảng có thể xô vào nhau hoặc tách xa nhau khiến cho các lớp đất đá ở đới tiếp giáp giữa các địa mảng bị dồn ép, uốn lên thành núi; hoặc bị đứt gãy, vật chất nóng chảy phun trào lên mặt đất tạo thành núi lửa. Đồng thời với quá trình nâng cao do nội sinh thì núi cũng chịu tác động phá huỷ của ngoại sinh.”",["+a) Khi các mảng xô vào nhau, các lớp đất đá ở đới tiếp giáp có thể bị dồn ép, uốn lên thành núi.","+b) Khi các địa mảng bị đứt gãy, vật chất nóng chảy có thể phun trào lên mặt đất tạo thành núi lửa.","-c) Núi chịu tác động của nội sinh, không chịu tác động của ngoại sinh.","+d) Núi được hình thành chủ yếu do quá trình nội sinh."]);
+CM("Quá trình phong hóa, xâm thực và bồi tụ thuộc quá trình",["ngoại sinh","nội sinh","tạo núi","động đất"]);
+CM("Nhân tố chủ yếu của quá trình ngoại sinh là",["nhiệt độ, gió, nước chảy, sóng biển, sinh vật và con người","sự di chuyển của các mảng kiến tạo","vật chất nóng chảy trong man-ti","các đợt động đất mạnh"]);
+CM("Dãy núi Hi-ma-lay-a được hình thành chủ yếu do",["hai mảng kiến tạo xô vào nhau, nội sinh nâng cao đất đá","gió thổi mài mòn","sông ngòi bồi tụ phù sa","sóng biển xâm thực"],1);
+CM("Nội sinh và ngoại sinh có mối quan hệ như thế nào?",["Diễn ra đồng thời, tác động ngược nhau, tạo nên sự đa dạng của địa hình","Không liên quan gì đến nhau","Ngoại sinh chỉ xảy ra khi nội sinh dừng lại","Cả hai đều chỉ làm địa hình cao thêm"],1);
+CT("Về quá trình nội sinh và ngoại sinh:",["+a) Nội sinh xảy ra bên trong Trái Đất.","+b) Ngoại sinh có xu hướng san bằng, hạ thấp địa hình.","-c) Phong hóa đá là kết quả của quá trình nội sinh.","+d) Con người cũng là một nhân tố tác động đến quá trình ngoại sinh."]);
+CS("Quá trình xảy ra ở bên ngoài, trên bề mặt Trái Đất được gọi là quá trình gì?","ngoại sinh|ngoai sinh");
+
+VL("d12");
+CK("Sự di chuyển của các địa mảng là nguyên nhân gây ra loại thiên tai nào sau đây?",["Bão, dông lốc.","Lũ lụt, hạn hán.","Núi lửa, động đất.","Lũ quét, sạt lở đất."],2);
+CK("Nguyên nhân gây ra hiện tượng động đất là",["các mảng kiến tạo dịch chuyển.","các trận bão lớn gây ra.","sóng thần.","trục Trái Đất nghiêng."],0);
+CK("Sản phẩm phun trào của núi lửa là gì?",["Dung nham.","Đá mac-ma.","Đất đá.","Tro bụi."],0);
+CK("Vành đai lửa lớn nhất trên thế giới hiện nay là",["Thái Bình Dương.","Địa Trung Hải.","Ấn Độ Dương.","Đại Tây Dương."],0);
+CKS("Điền từ vào chỗ trống (1): “Ở những nơi vỏ Trái Đất bị đứt gãy, các dòng (1)… theo các khe nứt của vỏ Trái Đất, (2)… lên bề mặt (cả trên lục địa và đại dương) tạo thành (3)…”","mac-ma|macma|mac ma|magma");
+CKS("Điền từ vào chỗ trống (2): “Ở những nơi vỏ Trái Đất bị đứt gãy, các dòng (1)… theo các khe nứt của vỏ Trái Đất, (2)… lên bề mặt (cả trên lục địa và đại dương) tạo thành (3)…”","phun trào|phun trao|phun");
+CKS("Điền từ vào chỗ trống (3): “Ở những nơi vỏ Trái Đất bị đứt gãy, các dòng (1)… theo các khe nứt của vỏ Trái Đất, (2)… lên bề mặt (cả trên lục địa và đại dương) tạo thành (3)…”","núi lửa|nui lua");
+CM("Để đo độ mạnh của động đất, người ta thường dùng thang đo",["Rích-te","Bô-pho","Xen-xi-út","Pa-xcan"]);
+CM("Động đất mạnh xảy ra dưới đáy đại dương có thể gây ra",["sóng thần","bão nhiệt đới","hạn hán","mưa đá"]);
+CM("Ngoài tác hại, vùng có núi lửa đã tắt có thể mang lại lợi ích nào?",["Đất đỏ ba-dan màu mỡ, thuận lợi trồng cây công nghiệp","Không có lợi ích gì","Làm khí hậu lạnh quanh năm","Giúp ngăn chặn động đất"]);
+CM("Khi đang ở trong lớp học mà xảy ra động đất, em nên làm gì?",["Nấp dưới gầm bàn chắc chắn, dùng tay hoặc cặp che đầu","Chạy ngay vào thang máy","Đứng sát cửa kính để quan sát","Chen lấn chạy xuống cầu thang"]);
+CM("Vì sao các vụ núi lửa, động đất thường tập trung ở những khu vực nhất định trên Trái Đất?",["Vì đó là nơi tiếp giáp giữa các mảng kiến tạo, vỏ Trái Đất không ổn định","Vì đó là nơi có nhiều mưa","Vì đó là vùng có nhiều rừng","Vì đó là nơi đông dân cư"],1);
+CT("Về núi lửa và động đất:",["+a) Núi lửa và động đất đều do nội sinh gây ra.","+b) Dung nham là sản phẩm phun trào của núi lửa.","-c) Con người đã dự báo chính xác thời gian của mọi trận động đất.","+d) Vành đai lửa Thái Bình Dương là nơi có nhiều núi lửa nhất thế giới."]);
+CS("Thang đo nào thường dùng để đo độ lớn (cường độ) của động đất?","Rích-te|richter|rich te|ric-te");
+
+VL("d13");
+CK("Các loại khoáng sản nào sau đây thuộc nhóm khoáng sản kim loại màu?",["Crôm, titan, mangan.","Apatit, đồng, vàng.","Than đá, dầu mỏ, khí đốt.","Đồng, chì, kẽm."],3,1);
+CK("Các khoáng sản như dầu mỏ, khí đốt, than đá thuộc nhóm khoáng sản nào sau đây?",["Phi kim loại.","Nhiên liệu (năng lượng).","Kim loại màu.","Kim loại đen."],1);
+CK("Khoáng sản nào sau đây không thuộc khoáng sản kim loại đen?",["Titan.","Đồng.","Crôm.","Sắt."],1);
+CK("Các khoáng sản như muối mỏ, thạch anh, đá vôi thuộc nhóm khoáng sản nào?",["Phi kim loại.","Năng lượng.","Kim loại màu.","Kim loại đen."],0);
+CM("Núi là dạng địa hình nhô cao rõ rệt so với mặt bằng xung quanh, có độ cao từ",["500 m trở lên so với mực nước biển","200 m trở xuống","100 m đến 200 m","dưới 50 m"]);
+CM("Đồi là dạng địa hình có đặc điểm",["đỉnh tròn, sườn thoải, độ cao tương đối thường không quá 200 m","đỉnh nhọn, sườn dốc, cao trên 2000 m","bề mặt rất bằng phẳng, thấp dưới mực nước biển","bề mặt bằng phẳng, sườn dựng đứng thành vách"]);
+CM("Dạng địa hình tương đối bằng phẳng hoặc gợn sóng, cao trên 500 m, có sườn dốc dựng đứng thành vách là",["cao nguyên","đồi","đồng bằng","núi"]);
+CM("Khoáng sản là",["những tích tụ tự nhiên khoáng vật, đá có ích được con người khai thác, sử dụng","tất cả các loại đất đá trên bề mặt Trái Đất","các sản phẩm do con người chế tạo","nước trong sông, hồ"]);
+CM("Phần lớn khoáng sản là tài nguyên không thể phục hồi. Vì vậy, chúng ta cần",["khai thác, sử dụng hợp lí và tiết kiệm","khai thác càng nhiều càng tốt","bỏ hẳn, không khai thác","chỉ xuất khẩu, không sử dụng"],1);
+CM("Một dạng địa hình cao 1200 m so với mực nước biển, đỉnh nhọn, sườn dốc. Đó là",["núi","đồi","cao nguyên","đồng bằng"],1);
+CT("Về các dạng địa hình và khoáng sản:",["+a) Núi có độ cao từ 500 m trở lên so với mực nước biển.","+b) Đồi có đỉnh tròn, sườn thoải.","-c) Cao nguyên có độ cao dưới 200 m, sườn thoải.","+d) Sắt, mangan, titan, crôm thuộc nhóm khoáng sản kim loại đen."]);
+CS("Đồng, chì, kẽm thuộc nhóm khoáng sản nào?","kim loại màu|kim loai mau");
+
+/* ---------- TỰ LUẬN ---------- */
+ESSAY("ck_s1","s9","Trình bày những đặc điểm chính về điều kiện tự nhiên của Trung Quốc cổ đại. Giải thích ảnh hưởng của điều kiện tự nhiên đối với sự phát triển nông nghiệp Trung Quốc.",["Hai dòng sông Hoàng Hà và Trường Giang cung cấp nguồn nước dồi dào cho sản xuất nông nghiệp.","Phù sa của các dòng sông bồi đắp, tạo nên những đồng bằng rộng lớn, đất đai màu mỡ.","Địa hình đồng bằng bằng phẳng, thuận lợi cho việc khai hoang và mở rộng diện tích trồng trọt.","Những điều kiện trên tạo thuận lợi cho nông nghiệp phát triển, đặc biệt là nghề trồng trọt."]);
+ESSAY("ck_s2","s9","Vì sao nói “Hoàng Hà vừa là niềm kiêu hãnh vừa là nỗi buồn của nhân dân Trung Quốc”?",["“Niềm kiêu hãnh” vì phù sa của Hoàng Hà bồi tụ nên nhiều đồng bằng rộng lớn, phì nhiêu.","Đồng bằng màu mỡ thuận lợi cho phát triển nông nghiệp, nuôi sống cư dân, hình thành nền văn minh.","“Nỗi buồn” vì Hoàng Hà thường xuyên gây lũ lụt.","Lũ lụt gây rất nhiều khó khăn, thiệt hại cho đời sống và sản xuất của người dân."]);
+ESSAY("ck_s3","s8","Điều kiện tự nhiên của Trung Quốc và Ấn Độ cổ đại có những điểm tương đồng nào? Những điều kiện đó đã tác động như thế nào đến sự hình thành và phát triển của các nền văn minh ở hai quốc gia này?",["Đều có các dòng sông lớn: sông Ấn và sông Hằng (Ấn Độ); Hoàng Hà và Trường Giang (Trung Quốc).","Đều có các đồng bằng phù sa rộng lớn, màu mỡ.","Thuận lợi cho phát triển nông nghiệp, tạo ra nguồn lương thực dồi dào.","Thúc đẩy dân cư tập trung đông đúc, sớm hình thành nhà nước và nền văn minh cổ đại."]);
+ESSAY("ck_s4","s10","Nêu những điểm chính về điều kiện tự nhiên của Hy Lạp và La Mã cổ đại. Điều kiện đó ảnh hưởng thế nào đến hoạt động kinh tế của cư dân?",["Địa hình nhiều núi, bị chia cắt thành nhiều đồng bằng nhỏ hẹp; đất đai ít và không màu mỡ.","Đất chỉ thích hợp trồng cây lâu năm như nho, ô liu; lương thực thường không đủ.","Có đường bờ biển dài, nhiều vũng, vịnh thuận lợi lập hải cảng; có nhiều khoáng sản (đồng, vàng, bạc…).","Cư dân phát triển mạnh thủ công nghiệp, hàng hải và buôn bán đường biển, giao lưu với nhiều vùng."]);
+ESSAY("ck_s5","s8","Nêu những thành tựu văn hóa tiêu biểu của Ấn Độ cổ đại (tôn giáo, chữ viết – văn học, toán học, kiến trúc).",["Tôn giáo: Ấn Độ là quê hương của Phật giáo và Bra-man giáo (sau là Hin-đu giáo).","Chữ viết – văn học: chữ Phạn; hai bộ sử thi Ra-ma-ya-na và Ma-ha-bha-ra-ta.","Toán học: sáng tạo ra số 0 và hệ thống chữ số tự nhiên.","Kiến trúc: đại bảo tháp San-chi, các chùa hang, cột đá A-sô-ca…"]);
+ESSAY("ck_d1","d13","Trình bày đặc điểm của địa hình núi và địa hình đồi.",["Núi: dạng địa hình nhô cao rõ rệt so với mặt bằng xung quanh.","Núi có độ cao từ 500 m trở lên so với mực nước biển, thường có đỉnh nhọn, sườn dốc.","Đồi: dạng địa hình nhô cao, độ cao so với vùng đất xung quanh thường không quá 200 m.","Đồi có đỉnh tròn, sườn thoải."]);
+ESSAY("ck_d2","d13","Trình bày đặc điểm của địa hình cao nguyên. Cao nguyên khác đồi ở những điểm nào?",["Cao nguyên là vùng đất tương đối bằng phẳng hoặc gợn sóng.","Cao nguyên thường cao trên 500 m so với mực nước biển.","Cao nguyên có sườn dốc, nhiều khi dựng đứng thành vách so với vùng đất xung quanh.","Khác đồi: đồi thấp hơn (không quá 200 m so với xung quanh), đỉnh tròn, sườn thoải."]);
+ESSAY("ck_d3","d12","Nêu một số thảm họa do động đất, núi lửa gây ra và những biện pháp ứng phó với động đất.",["Thảm họa: phá hủy nhà cửa, công trình, đường sá; gây chết người; động đất dưới đáy biển gây sóng thần; núi lửa phun tro bụi, dung nham thiêu hủy làng mạc.","Trước động đất: tìm hiểu kĩ năng ứng phó, chuẩn bị túi đồ dùng khẩn cấp; xây nhà chịu được động đất.","Khi động đất: nấp dưới gầm bàn chắc chắn, che đầu; tránh xa cửa kính, đồ vật dễ rơi; không dùng thang máy; nếu ở ngoài trời thì tránh xa nhà cao tầng, cột điện.","Sau động đất: nhanh chóng ra nơi an toàn, nghe theo hướng dẫn của cơ quan chức năng, đề phòng dư chấn."]);
+ESSAY("ck_d4","d11","Phân biệt quá trình nội sinh và quá trình ngoại sinh (nơi xảy ra, tác động đến địa hình).",["Nội sinh: xảy ra bên trong Trái Đất.","Nội sinh làm di chuyển các mảng kiến tạo, nén ép, uốn nếp, đứt gãy, gây núi lửa, động đất → làm địa hình gồ ghề, nâng cao.","Ngoại sinh: xảy ra bên ngoài, trên bề mặt Trái Đất (do nhiệt độ, gió, nước chảy, sinh vật, con người…).","Ngoại sinh phá vỡ, san bằng địa hình (phong hóa, xâm thực, bồi tụ); hai quá trình diễn ra đồng thời, tác động ngược nhau."]);
+ESSAY("ck_d5","d10","Trình bày cấu tạo của Trái Đất (tên lớp, độ dày, trạng thái, nhiệt độ).",["Trái Đất gồm 3 lớp: vỏ Trái Đất, man-ti và nhân.","Vỏ Trái Đất: dày dưới 70 km, trạng thái rắn chắc, càng xuống sâu nhiệt độ càng tăng.","Man-ti: dày khoảng 2900 km, vật chất ở trạng thái quánh dẻo đến rắn.","Nhân: dày khoảng 3400 km, nhân ngoài lỏng, nhân trong rắn, nhiệt độ khoảng 5000°C."]);
+
+/* --- 5 đề cuối kì I Sử – Địa: Sử 10 câu + Địa 10 câu trắc nghiệm, 3 câu tự luận --- */
+const LS_CK_SETS = (() => {
+  const S = ["s8", "s9", "s10"], D = ["d10", "d11", "d12", "d13"];
+  const of = (les, f) => BANK.filter((q) => les.includes(q.les) && f(q));
+  const sDC = of(S, (q) => q.ck && q.src === "dc" && q.t === "mc"), dDC = of(D, (q) => q.ck && q.src === "dc" && q.t === "mc");
+  const sOwn = of(S, (q) => q.ck && !q.src && q.t === "mc"), dOwn = of(D, (q) => q.ck && !q.src && q.t === "mc");
+  const sOld = of(S, (q) => !q.ck && q.t === "mc"), dOld = of(D, (q) => !q.ck && q.t === "mc");
+  const sTF = of(S, (q) => q.ck && q.t === "tf"), dTF = of(D, (q) => q.ck && q.t === "tf");
+  const sSA = of(S, (q) => q.ck && q.t === "sa"), dSA = of(D, (q) => q.ck && q.t === "sa" && !q.src);
+  const blanks = of(["d12"], (q) => q.src === "dc" && q.t === "sa");
+  const essays = [["ck_s1", "ck_d1", "ck_s4"], ["ck_s2", "ck_d2", "ck_d4"], ["ck_s3", "ck_d1", "ck_d3"], ["ck_s1", "ck_d2", "ck_s5"], ["ck_s2", "ck_d3", "ck_d5"]];
+  const take = (list, n, start, step, out) => { for (let k = 0, got = 0; got < n && k < list.length * 3; k++) { const q = list[(start + k * step) % list.length]; if (q && !out.includes(q.id)) { out.push(q.id); got++; } } };
+  const sets = [];
+  for (let d = 0; d < 5; d++) {
+    const mc = [];
+    take(sDC, 4, d, 5, mc); take(sOwn, 3, d * 3, 1, mc); take(sOld, 1, d * 5, 7, mc);
+    take(dDC, 4, d, 5, mc); take(dOwn, 3, d * 4, 1, mc); take(dOld, 1, d * 6, 11, mc);
+    mc.push(sTF[d % sTF.length].id, dTF[d % dTF.length].id);
+    mc.push(sSA[d % sSA.length].id, (d < 3 ? blanks[d] : dSA[d % dSA.length]).id);
+    sets.push({ no: 101 + d, mc, essays: essays[d] });
+  }
+  return sets;
+})();
+/* ===== ĐỀ CƯƠNG CUỐI KÌ I – KHOA HỌC TỰ NHIÊN 6 (THCS Nguyễn Du, năm học 2026 – 2027) =====
+   Đề cương của trường: trắc nghiệm (sự đa dạng và các thể của chất, vật liệu, nguyên liệu, nhiên liệu, hỗn hợp, tế bào, tổ chức cơ thể đa bào),
+   đúng – sai (lương thực – thực phẩm; cấu tạo tế bào), tự luận (ô nhiễm không khí, tách chất, cơ thể sinh vật). */
+
+VL("k8"); /* Sự đa dạng của chất. Các thể của chất và sự chuyển thể */
+CM("Quá trình chất chuyển từ thể rắn sang thể lỏng gọi là",["sự nóng chảy","sự đông đặc","sự bay hơi","sự ngưng tụ"]);
+CM("Quá trình chất chuyển từ thể lỏng sang thể rắn gọi là",["sự đông đặc","sự nóng chảy","sự ngưng tụ","sự sôi"]);
+CM("Quá trình chất chuyển từ thể hơi (khí) sang thể lỏng gọi là",["sự ngưng tụ","sự bay hơi","sự nóng chảy","sự đông đặc"]);
+CM("Hiện tượng nào sau đây là sự bay hơi?",["Phơi quần áo ướt ngoài nắng, quần áo khô dần","Cục nước đá để ngoài trời tan thành nước","Nước trong khay đá tủ lạnh đóng băng","Hơi nước đọng thành giọt trên nắp nồi"]);
+CM("Sáng sớm, trên lá cây có những giọt sương. Đây là hiện tượng",["ngưng tụ","nóng chảy","đông đặc","bay hơi"]);
+CM("Ngọn nến đang cháy, sáp nến chảy ra rồi rơi xuống đông lại. Trong quá trình này có",["sự nóng chảy và sự đông đặc","sự bay hơi và sự ngưng tụ","chỉ có sự nóng chảy","chỉ có sự ngưng tụ"],1);
+CM("Chất ở thể nào có hình dạng và thể tích xác định, rất khó bị nén?",["Thể rắn","Thể lỏng","Thể khí","Cả thể lỏng và thể khí"]);
+CM("Đặc điểm của chất ở thể lỏng là",["có thể tích xác định, không có hình dạng xác định (có hình dạng của vật chứa), khó bị nén","có hình dạng và thể tích xác định","không có hình dạng và thể tích xác định, dễ bị nén","dễ bị nén, không chảy được"]);
+CM("Chất ở thể khí có đặc điểm nào sau đây?",["Không có hình dạng và thể tích xác định, dễ bị nén","Có hình dạng xác định","Có thể tích xác định, khó bị nén","Không lan tỏa trong không gian"]);
+CM("Bơm không khí vào quả bóng bay được nhiều vì chất khí",["dễ bị nén","có hình dạng xác định","có thể tích xác định","không có khối lượng"]);
+CM("Vì sao khi đun nước, không nên đổ nước thật đầy ấm?",["Khi nóng lên nước nở ra và sôi có thể trào ra ngoài gây bỏng, tắt bếp","Vì nước sẽ đông đặc lại","Vì nước sẽ ngưng tụ thành đá","Vì ấm sẽ nhẹ hơn"],1);
+CS("Quá trình chất chuyển từ thể rắn sang thể lỏng gọi là gì?","sự nóng chảy|nóng chảy|nong chay|su nong chay");
+
+VL("k10"); /* Oxygen. Không khí */
+CM("Ô nhiễm không khí là",["sự thay đổi thành phần của không khí, chủ yếu do có thêm khí độc, khói, bụi, mùi lạ…","không khí có nhiều oxygen","không khí có hơi nước","không khí trong lành, mát mẻ"]);
+CM("Chất nào sau đây là chất gây ô nhiễm không khí?",["Khí carbon monoxide (CO), sulfur dioxide (SO₂), bụi mịn","Khí oxygen","Khí nitrogen","Hơi nước sạch"]);
+CM("Biện pháp nào góp phần bảo vệ môi trường không khí?",["Trồng nhiều cây xanh, đi xe đạp hoặc phương tiện công cộng","Đốt rơm rạ ngoài đồng","Đốt rác thải sinh hoạt","Xả khói nhà máy chưa qua xử lí"]);
+CM("Hoạt động nào sau đây gây ô nhiễm không khí?",["Đun nấu bằng bếp than tổ ong","Trồng cây xanh ven đường","Dùng năng lượng mặt trời","Tưới nước đường để giảm bụi"]);
+CM("Ở những thành phố lớn, nguồn chủ yếu gây ô nhiễm không khí là",["khí thải từ phương tiện giao thông và nhà máy","hơi nước từ sông hồ","khí oxygen do cây thải ra","gió biển"],1);
+
+VL("k11"); /* Một số vật liệu */
+CM("Người ta thường dùng kim loại (đồng, nhôm) để làm dây dẫn điện vì kim loại",["dẫn điện tốt","cách điện tốt","dễ vỡ","không dẫn nhiệt"]);
+CM("Cao su thường được dùng làm vỏ bọc dây điện vì cao su",["cách điện tốt, đàn hồi, không thấm nước","dẫn điện tốt","dễ vỡ, trong suốt","dẫn nhiệt tốt"]);
+CM("Vật liệu nào sau đây trong suốt, không gỉ, dễ vỡ?",["Thủy tinh","Cao su","Gỗ","Sắt"]);
+CM("Nhựa có tính chất nào sau đây?",["Nhẹ, bền, cách điện, khó phân hủy trong tự nhiên","Dẫn điện rất tốt","Dễ bị gỉ","Rất nặng, dễ vỡ"]);
+CM("Gỗ thường được dùng làm bàn ghế, nhà cửa vì",["cứng, dễ tạo hình, cách nhiệt","dẫn điện tốt","trong suốt","không cháy được"]);
+CM("Để làm xoong, nồi nấu ăn, người ta thường dùng kim loại vì kim loại",["dẫn nhiệt tốt, bền","cách nhiệt tốt","dễ vỡ","trong suốt"]);
+CM("Vì sao không nên dùng tay ướt chạm vào chỗ dây điện bị hở vỏ cao su?",["Lõi kim loại dẫn điện, nước làm tăng nguy cơ bị điện giật","Vì cao su sẽ dẫn điện","Vì kim loại cách điện","Vì dây điện sẽ bị gỉ ngay"],1);
+CS("Vật liệu thường dùng làm vỏ bọc dây điện là gì?","cao su|nhựa|cao su, nhựa");
+
+VL("k13"); /* Một số nguyên liệu */
+CM("Thành phần chính của đá vôi là",["calcium carbonate","sodium chloride (muối ăn)","sắt","than"]);
+CM("Đá vôi được dùng để",["sản xuất vôi, xi măng, làm vật liệu xây dựng","làm dây dẫn điện","làm nhiên liệu đun nấu","làm thuốc kháng sinh"]);
+CM("Quặng là",["đất đá chứa khoáng chất với hàm lượng đủ lớn để khai thác, sử dụng","sản phẩm do con người chế tạo","nhiên liệu dùng để đun nấu","các loại cây lương thực"]);
+CM("Quặng bauxite là nguyên liệu dùng để sản xuất",["nhôm","sắt","đồng","vôi"]);
+CM("Quặng hematite (quặng sắt) là nguyên liệu dùng để sản xuất",["gang, thép","nhôm","xi măng","thủy tinh"]);
+CM("Khi nung đá vôi ở nhiệt độ cao, người ta thu được",["vôi sống và khí carbon dioxide","muối ăn","sắt","nước đá"]);
+CM("Nguyên liệu nào sau đây được sử dụng phổ biến trong xây dựng?",["Đá vôi, cát, sỏi","Xăng, dầu","Gạo, ngô","Muối ăn"]);
+CM("Vì sao cần khai thác quặng hợp lí và tiết kiệm?",["Quặng là tài nguyên có hạn, khai thác bừa bãi gây cạn kiệt và ô nhiễm môi trường","Vì quặng có thể tái tạo rất nhanh","Vì quặng không có giá trị","Vì quặng chỉ dùng làm thức ăn"],1);
+CS("Thành phần chính của đá vôi là chất gì?","calcium carbonate|canxi cacbonat|CaCO3|calci carbonat");
+
+VL("k12"); /* Một số nhiên liệu */
+CM("Nhiên liệu là",["những chất cháy được, khi cháy tỏa nhiệt và phát sáng","những chất không cháy được","các loại vật liệu xây dựng","các loại lương thực"]);
+CM("Nhóm nào sau đây đều là nhiên liệu?",["Than, củi, xăng, khí gas","Gạo, ngô, khoai","Sắt, nhôm, đồng","Đá vôi, cát, sỏi"]);
+CM("Xăng, dầu là nhiên liệu ở thể",["lỏng","rắn","khí","cả rắn và khí"]);
+CM("Việc làm nào giúp sử dụng nhiên liệu an toàn, tiết kiệm?",["Điều chỉnh ngọn lửa vừa với đáy nồi, tắt bếp khi nấu xong","Mở bếp gas to hết cỡ","Để bếp cháy khi không sử dụng","Để bình gas gần nguồn lửa"]);
+CM("Vì sao cần sử dụng nhiên liệu tiết kiệm và an toàn?",["Nguồn nhiên liệu hóa thạch có hạn, sử dụng không an toàn có thể gây cháy nổ và ô nhiễm","Vì nhiên liệu không bao giờ cạn","Vì nhiên liệu không gây cháy nổ","Vì nhiên liệu không ảnh hưởng đến môi trường"],1);
+
+VL("k14"); /* Một số lương thực – thực phẩm (đúng – sai) */
+CT("Quan sát gạo, ngô và khoai tây:",["+a) Hạt gạo có màu trắng (hoặc trắng đục), ở thể rắn.","+b) Hạt ngô thường có màu vàng, ở thể rắn, cứng.","-c) Gạo, ngô, khoai tây đều ở thể lỏng.","+d) Gạo, ngô, khoai tây đều có khả năng hút nước, khi nấu chín sẽ mềm ra."]);
+CT("Về lương thực – thực phẩm:",["+a) Gạo, ngô, khoai là lương thực, cung cấp chủ yếu chất bột (tinh bột).","+b) Khoai tây cắt lát ngâm vào nước sẽ hút nước, khi luộc chín thì mềm.","-c) Hạt gạo không hút nước nên nấu cơm không cần cho nước.","+d) Lương thực cần bảo quản nơi khô ráo, thoáng mát để tránh ẩm mốc."]);
+CT("Bạn Mai làm thí nghiệm: ngâm một ít gạo, một ít ngô và vài lát khoai tây vào ba cốc nước trong 2 giờ.",["+a) Sau khi ngâm, hạt gạo nở to hơn và mềm hơn.","+b) Hạt ngô khô, cứng nên hút nước chậm hơn hạt gạo.","-c) Lát khoai tây hoàn toàn không thay đổi vì khoai tây không chứa nước.","+d) Thí nghiệm cho thấy gạo, ngô, khoai tây đều có khả năng hút nước."],1);
+CM("Lương thực nào sau đây cung cấp nhiều chất bột (tinh bột)?",["Gạo, ngô, khoai","Rau cải, cà chua","Thịt, cá","Dầu ăn, mỡ"]);
+
+VL("k15"); /* Hỗn hợp các chất */
+CM("Hỗn hợp là",["hai hay nhiều chất trộn lẫn với nhau","một chất duy nhất","chỉ gồm nước","chất không tan trong nước"]);
+CM("Dung dịch là",["hỗn hợp đồng nhất của dung môi và chất tan","hỗn hợp có chất rắn lơ lửng","hỗn hợp chất lỏng phân tán trong chất lỏng khác","một chất tinh khiết"]);
+CM("Trong dung dịch nước muối, dung môi và chất tan lần lượt là",["nước và muối","muối và nước","đều là nước","đều là muối"]);
+CM("Hỗn hợp nào sau đây là huyền phù?",["Nước phù sa (bột đất lơ lửng trong nước)","Nước muối","Nước đường","Dầu ăn lắc với nước"]);
+CM("Hỗn hợp nào sau đây là nhũ tương?",["Dầu ăn lắc đều với nước","Nước đường","Nước muối","Nước có lẫn cát"]);
+CM("Hòa tan đường vào nước thu được nước đường. Nước đường là",["dung dịch","huyền phù","nhũ tương","chất tinh khiết"]);
+CM("Sữa tươi (các giọt chất béo phân tán trong nước) là ví dụ về",["nhũ tương","dung dịch","huyền phù","chất tinh khiết"]);
+CM("Chất nào sau đây là chất tinh khiết?",["Nước cất","Nước biển","Không khí","Nước chanh"]);
+CM("Để phân biệt dung dịch với huyền phù, ta dựa vào",["dung dịch đồng nhất, trong suốt; huyền phù có chất rắn lơ lửng, để lâu bị lắng xuống","màu sắc của bình chứa","khối lượng của bình","nhiệt độ của phòng"],1);
+CM("Khuấy một thìa bột mì vào cốc nước, để yên một lúc thấy bột lắng xuống đáy. Hỗn hợp này là",["huyền phù","dung dịch","nhũ tương","chất tinh khiết"],1);
+CS("Trong nước muối, chất tan là chất nào?","muối|muối ăn|muoi");
+
+VL("k16"); /* Tách chất khỏi hỗn hợp */
+CM("Để tách cát ra khỏi nước, ta dùng phương pháp",["lọc","cô cạn","chiết","chưng cất"]);
+CM("Để thu được muối ăn từ dung dịch nước muối, ta dùng phương pháp",["cô cạn (làm bay hơi nước)","lọc","chiết","dùng nam châm"]);
+CM("Để tách dầu ăn ra khỏi nước, ta dùng phương pháp",["chiết","lọc","cô cạn","nghiền"]);
+CM("Muốn tách đường ra khỏi hỗn hợp nước đường có lẫn cát, ta làm lần lượt",["lọc bỏ cát, rồi cô cạn nước lọc để thu đường","cô cạn rồi lọc","chiết rồi lọc","chỉ cần chiết"],1);
+
+VL("k17"); /* Tế bào – đơn vị của sự sống; Cấu tạo và chức năng; Sự lớn lên và sinh sản của tế bào */
+CM("Tế bào là",["đơn vị cấu trúc và chức năng cơ bản của cơ thể sống","một loại cơ quan của cơ thể","một hệ cơ quan","chỉ có ở động vật"]);
+CM("Vì sao nói tế bào là đơn vị cấu trúc của cơ thể sống?",["Mọi cơ thể sống đều được cấu tạo từ một hoặc nhiều tế bào","Vì tế bào rất to","Vì tế bào chỉ có ở thực vật","Vì tế bào không thực hiện hoạt động sống"]);
+CM("Phần lớn tế bào có kích thước nhỏ nên muốn quan sát phải dùng",["kính hiển vi","mắt thường","thước kẻ","nhiệt kế"]);
+CM("Tế bào nào sau đây có thể quan sát được bằng mắt thường?",["Tế bào trứng cá, tép bưởi","Tế bào vi khuẩn","Tế bào hồng cầu","Tế bào niêm mạc miệng"]);
+CM("Các thành phần chính của tế bào là",["màng tế bào, tế bào chất, nhân hoặc vùng nhân","vách tế bào, lục lạp, không bào","màng tế bào và lục lạp","nhân và lục lạp"]);
+CM("Thành phần nào bảo vệ và kiểm soát các chất đi vào, đi ra khỏi tế bào?",["Màng tế bào","Tế bào chất","Nhân tế bào","Vùng nhân"]);
+CM("Tế bào chất là",["nơi diễn ra hầu hết các hoạt động sống của tế bào","nơi chứa vật chất di truyền","lớp vỏ bảo vệ ngoài cùng","thành phần chỉ có ở tế bào thực vật"]);
+CM("Nhân tế bào có chức năng",["điều khiển mọi hoạt động sống của tế bào, chứa vật chất di truyền","bảo vệ tế bào","tạo hình dạng cho tế bào thực vật","quang hợp"]);
+CM("Tế bào có những hình dạng như thế nào?",["Rất đa dạng: hình cầu, hình đĩa, hình sợi, hình sao, hình trụ…","Chỉ có hình tròn","Chỉ có hình vuông","Đều có hình dạng giống nhau"]);
+CM("Từ một tế bào ban đầu, sau một lần phân chia tạo ra",["2 tế bào con","4 tế bào con","1 tế bào con","8 tế bào con"]);
+CM("Một tế bào phân chia liên tiếp 3 lần sẽ tạo ra bao nhiêu tế bào con?",["8","6","3","9"],1);
+CM("Sự lớn lên và sinh sản của tế bào có ý nghĩa gì?",["Giúp cơ thể lớn lên và thay thế các tế bào già, bị tổn thương","Làm cơ thể nhỏ đi","Làm cơ thể ngừng phát triển","Không có ý nghĩa gì"]);
+CM("Vết thương ở da sau một thời gian tự lành lại là nhờ",["sự sinh sản của tế bào thay thế tế bào bị tổn thương","tế bào ngừng phân chia","tế bào chết đi","màng tế bào biến mất"],1);
+CT("Về cấu tạo và chức năng các thành phần của tế bào:",["+a) Màng tế bào bảo vệ và kiểm soát các chất ra, vào tế bào.","+b) Tế bào chất là nơi diễn ra các hoạt động sống của tế bào.","-c) Tế bào vi khuẩn có nhân hoàn chỉnh được bao bọc bởi màng nhân.","+d) Nhân tế bào điều khiển mọi hoạt động sống của tế bào."]);
+CT("Về các thành phần chính của tế bào:",["+a) Mọi tế bào đều có màng tế bào, tế bào chất và nhân hoặc vùng nhân.","-b) Tế bào chất là nơi chứa vật chất di truyền và điều khiển mọi hoạt động.","+c) Tế bào nhân sơ có vùng nhân, chưa có màng nhân.","+d) Tế bào lá cây có lục lạp giúp cây quang hợp."]);
+CT("Một bạn quan sát tế bào biểu bì vảy hành dưới kính hiển vi, thấy mỗi tế bào có vách bao quanh, bên trong là chất keo lỏng và một chấm đậm màu.",["+a) Chất keo lỏng bên trong là tế bào chất.","+b) Chấm đậm màu là nhân tế bào.","+c) Vách tế bào giúp tế bào thực vật có hình dạng ổn định.","-d) Tế bào vảy hành không có nhân vì là tế bào thực vật."],1);
+CS("Một tế bào phân chia liên tiếp 4 lần tạo ra bao nhiêu tế bào con?","16",1);
+
+VL("k19"); /* Cơ thể sinh vật */
+CM("Cơ thể đơn bào là cơ thể",["được cấu tạo từ một tế bào","được cấu tạo từ nhiều tế bào","không có tế bào","chỉ gồm các cơ quan"]);
+CM("Nhóm nào sau đây gồm toàn sinh vật đơn bào?",["Vi khuẩn, trùng roi, trùng biến hình (amip)","Cây cam, con mèo, con người","Nấm rơm, cây lúa, con gà","Con cá, cây bàng, con chó"]);
+CM("Nhóm nào sau đây gồm toàn sinh vật đa bào?",["Cây hoa hồng, con mèo, con người","Vi khuẩn, nấm men","Trùng roi, trùng giày","Tảo lục đơn bào, amip"]);
+CM("Hoạt động sống nào giúp sinh vật tạo ra cá thể mới?",["Sinh sản","Hô hấp","Cảm ứng","Bài tiết"]);
+CM("Cây xấu hổ cụp lá khi bị chạm vào là biểu hiện của hoạt động sống nào?",["Cảm ứng","Sinh sản","Bài tiết","Sinh trưởng"]);
+
+VL("k20"); /* Tổ chức cơ thể đa bào */
+CM("Mô là",["tập hợp các tế bào giống nhau cùng thực hiện một chức năng","tập hợp các cơ quan","một tế bào","toàn bộ cơ thể"]);
+CM("Cơ quan là",["tập hợp nhiều mô cùng thực hiện một hoạt động sống nhất định","tập hợp các tế bào khác nhau không liên quan","một hệ cơ quan","chỉ có ở thực vật"]);
+CM("Hệ cơ quan là",["tập hợp nhiều cơ quan cùng hoạt động để thực hiện một chức năng nhất định","tập hợp các tế bào cùng loại","một loại mô","một tế bào lớn"]);
+CM("Các cấp độ tổ chức của cơ thể đa bào sắp xếp từ thấp đến cao là",["Tế bào → mô → cơ quan → hệ cơ quan → cơ thể","Cơ thể → hệ cơ quan → cơ quan → mô → tế bào","Mô → tế bào → cơ quan → hệ cơ quan → cơ thể","Tế bào → cơ quan → mô → hệ cơ quan → cơ thể"]);
+CM("Ở cơ thể người, tim là",["một cơ quan","một loại mô","một tế bào","một hệ cơ quan"]);
+CM("Tim, mạch máu thuộc hệ cơ quan nào ở người?",["Hệ tuần hoàn","Hệ tiêu hóa","Hệ hô hấp","Hệ thần kinh"]);
+CM("Ở thực vật có hoa, cơ thể gồm hai hệ cơ quan là",["hệ chồi và hệ rễ","hệ tuần hoàn và hệ hô hấp","hệ tiêu hóa và hệ bài tiết","hệ thân và hệ lá"]);
+CM("Dạ dày được cấu tạo từ mô cơ, mô liên kết, mô biểu bì… Điều này chứng tỏ",["cơ quan được tạo thành từ nhiều loại mô khác nhau","mỗi cơ quan chỉ có một loại mô","mô được tạo thành từ cơ quan","dạ dày là một tế bào"],1);
+CM("Ở cơ thể người, ví dụ nào thể hiện đúng thứ tự tế bào → mô → cơ quan → hệ cơ quan?",["Tế bào cơ tim → mô cơ tim → tim → hệ tuần hoàn","Tim → tế bào cơ tim → hệ tuần hoàn → mô cơ","Mô cơ → tế bào → tim → phổi","Hệ tiêu hóa → dạ dày → mô cơ → tế bào"],1);
+CS("Tập hợp các tế bào giống nhau cùng thực hiện một chức năng gọi là gì?","mô|mo");
+
+/* ---------- TỰ LUẬN ---------- */
+ESSAY("ck_k1","k10","Thế nào là ô nhiễm không khí? Kể tên một số chất gây ô nhiễm không khí thường gặp và nêu các biện pháp bảo vệ môi trường không khí.",["Ô nhiễm không khí là sự thay đổi thành phần của không khí, chủ yếu do có thêm khí độc, khói, bụi, mùi lạ… gây hại cho con người và sinh vật.","Chất gây ô nhiễm: khí carbon monoxide (CO), sulfur dioxide (SO₂), nitrogen dioxide (NO₂), bụi mịn, khói…","Biện pháp: trồng nhiều cây xanh; xử lí khí thải nhà máy; hạn chế đốt rác, rơm rạ.","Đi phương tiện công cộng, xe đạp; dùng năng lượng sạch (mặt trời, gió); tuyên truyền bảo vệ môi trường."]);
+ESSAY("ck_k2","k10","Ở địa phương em, có những hoạt động nào có thể gây ô nhiễm không khí? Em hãy đề xuất cách khắc phục.",["Khí thải từ xe máy, ô tô trên đường phố.","Khói bụi từ công trình xây dựng, nhà máy; đốt rác, đốt vàng mã; đun bếp than.","Khắc phục: đi xe buýt, xe đạp, đi bộ; bảo dưỡng xe định kì; che chắn công trình, tưới nước giảm bụi.","Không đốt rác; trồng thêm cây xanh; tuyên truyền mọi người cùng bảo vệ không khí."]);
+ESSAY("ck_k3","k16","Em hãy lựa chọn phương pháp phù hợp để: a) Tách cát ra khỏi nước. b) Tách muối ra khỏi dung dịch nước muối. c) Tách đường ra khỏi nước đường có lẫn cát. d) Tách dầu ăn ra khỏi nước.",["a) Tách cát ra khỏi nước: dùng phương pháp lọc (cát giữ lại trên giấy lọc).","b) Tách muối từ nước muối: cô cạn (đun hoặc phơi cho nước bay hơi hết, còn lại muối).","c) Nước đường lẫn cát: lọc bỏ cát, sau đó cô cạn nước lọc để thu đường.","d) Tách dầu ăn ra khỏi nước: dùng phương pháp chiết (dùng phễu chiết, dầu nổi ở trên)."]);
+ESSAY("ck_k4","k19","Phân biệt cơ thể đơn bào và cơ thể đa bào. Mỗi loại hãy nêu ít nhất hai ví dụ.",["Cơ thể đơn bào: được cấu tạo từ một tế bào, tế bào đó thực hiện mọi hoạt động sống.","Ví dụ đơn bào: vi khuẩn, trùng roi, trùng biến hình (amip), nấm men, tảo lục đơn bào.","Cơ thể đa bào: được cấu tạo từ nhiều tế bào, các tế bào phân hóa thực hiện các chức năng khác nhau.","Ví dụ đa bào: cây cam, cây lúa, con mèo, con người, nấm rơm."]);
+ESSAY("ck_k5","k19","Kể tên một số hoạt động sống cơ bản của cơ thể sinh vật và nêu ngắn gọn vai trò của chúng. Vì sao có thể nói cơ thể sinh vật luôn thực hiện nhiều hoạt động sống để duy trì sự sống?",["Trao đổi chất (lấy thức ăn, nước, khí, thải chất thải): cung cấp nguyên liệu và năng lượng cho cơ thể.","Sinh trưởng (lớn lên) và sinh sản (tạo cá thể mới): giúp cơ thể phát triển và duy trì nòi giống.","Cảm ứng, vận động, bài tiết: giúp sinh vật phản ứng với môi trường, thải chất độc ra ngoài.","Các hoạt động diễn ra liên tục, phối hợp với nhau; nếu một hoạt động ngừng thì cơ thể không thể tồn tại."]);
+ESSAY("ck_k6","k20","Nêu khái niệm mô, cơ quan, hệ cơ quan. Lấy ví dụ ở cơ thể người về một loại tế bào, một loại mô, một cơ quan và một hệ cơ quan.",["Mô: tập hợp các tế bào giống nhau cùng thực hiện một chức năng.","Cơ quan: tập hợp nhiều mô cùng thực hiện một hoạt động sống nhất định; hệ cơ quan: nhiều cơ quan cùng hoạt động thực hiện một chức năng.","Thứ tự từ thấp đến cao: tế bào → mô → cơ quan → hệ cơ quan → cơ thể.","Ví dụ ở người: tế bào cơ tim → mô cơ tim → tim → hệ tuần hoàn."]);
+ESSAY("ck_k7","k17","Tế bào là gì? Vì sao nói tế bào là đơn vị cấu trúc và chức năng của cơ thể sống? Trình bày khái quát sự lớn lên và sinh sản của tế bào.",["Tế bào là đơn vị cơ bản cấu tạo nên cơ thể sống.","Đơn vị cấu trúc: mọi cơ thể sống đều được cấu tạo từ một hoặc nhiều tế bào; đơn vị chức năng: tế bào thực hiện các hoạt động sống (trao đổi chất, sinh trưởng, sinh sản…).","Tế bào lớn lên đến kích thước nhất định thì phân chia: từ 1 tế bào mẹ tạo thành 2 tế bào con.","Sự lớn lên và sinh sản của tế bào giúp cơ thể lớn lên và thay thế các tế bào già, bị tổn thương."]);
+
+/* --- 5 đề KHTN cuối kì I: 16 câu chọn đáp án (0,25đ) + 2 câu đúng – sai (1đ) + 3 câu tự luận (4đ) --- */
+const KH_CK_SETS = (() => {
+  const plan = [["k8", 2], ["k10", 1], ["k11", 2], ["k12", 1], ["k13", 2], ["k15", 3], ["k16", 1], ["k17", 2], ["k20", 2]];
+  const pool = (l, t) => BANK.filter((q) => q.les === l && q.t === t && q.ck).concat(BANK.filter((q) => q.les === l && q.t === t && !q.ck));
+  const essays = [["ck_k1", "ck_k3", "ck_k4"], ["ck_k2", "ck_k3", "ck_k5"], ["ck_k1", "ck_k3", "ck_k6"], ["ck_k2", "ck_k3", "ck_k4"], ["ck_k1", "ck_k3", "ck_k5"]];
+  const tf14 = pool("k14", "tf"), tf17 = pool("k17", "tf");
+  const sets = [];
+  for (let d = 0; d < 5; d++) {
+    const mc = [];
+    plan.forEach(([l, n]) => { const own = pool(l, "mc").filter((q) => q.ck); const list = own.length >= n ? own : pool(l, "mc"); for (let k = 0, got = 0; got < n && k < list.length * 2; k++) { const q = list[(d * n + k) % list.length]; if (!mc.includes(q.id)) { mc.push(q.id); got++; } } });
+    mc.push(tf14[d % tf14.length].id, tf17[d % tf17.length].id);
+    sets.push({ no: 101 + d, mc, essays: essays[d], weights: { mc: 0.25, tf: 1, sa: 0.25 }, tfLinear: true, tnPts: 6, essayPts: 4 });
+  }
+  return sets;
+})();
+/* ===== ĐỀ CƯƠNG CUỐI KÌ I – CÔNG NGHỆ 6 (THCS Nguyễn Du, năm học 2026 – 2027): Bài 4 và Bài 5 =====
+   Cấu trúc đề ôn: 12 câu chọn đáp án (0,25đ) + 4 câu đúng – sai tình huống (mỗi ý 0,25đ) + 3 câu tự luận (1đ). */
+
+VL("c4"); /* Thực phẩm và dinh dưỡng */
+CM("Dựa vào giá trị dinh dưỡng, thực phẩm được chia thành mấy nhóm chính?",["5 nhóm","3 nhóm","4 nhóm","6 nhóm"]);
+CM("Nhóm thực phẩm giàu chất đạm (protein) có vai trò chính là",["xây dựng, duy trì, tái tạo tế bào; phát triển cơ bắp, tăng sức đề kháng","cung cấp năng lượng dự trữ, giữ ấm cơ thể","cấu tạo xương, răng, tạo máu","chỉ giúp hấp thu vitamin"]);
+CM("Nhóm thực phẩm giàu chất đường bột (glucid) có vai trò chính là",["cung cấp nguồn năng lượng chủ yếu cho mọi hoạt động sống của cơ thể","cấu tạo xương và răng","xây dựng, tái tạo tế bào","phòng chống bệnh tật"]);
+CM("Nhóm thực phẩm giàu chất béo (lipid) có vai trò",["cung cấp năng lượng dự trữ, giữ ấm cơ thể, giúp hấp thu vitamin A, D, E, K","cấu tạo xương, răng","tăng sức đề kháng, phòng chống bệnh tật","cung cấp nước cho cơ thể"]);
+CM("Nhóm thực phẩm giàu vitamin có vai trò",["tăng cường sức đề kháng, phòng chống bệnh tật, hỗ trợ trao đổi chất","cung cấp năng lượng dự trữ","cấu tạo xương, răng","xây dựng cơ bắp là chủ yếu"]);
+CM("Chất khoáng (đặc biệt là canxi) có vai trò",["cấu tạo xương, răng, tạo máu, giúp cơ thể phát triển cân đối","giữ ấm cơ thể","cung cấp năng lượng chủ yếu","hấp thu vitamin A, D, E, K"]);
+CM("Nhóm thực phẩm nào sau đây giàu chất đạm?",["Thịt, cá, trứng, sữa, đậu phụ","Gạo tẻ, ngô, khoai, sắn","Mỡ lợn, dầu ô liu","Rau muống, cà rốt, cam"]);
+CM("Nhóm thực phẩm nào sau đây giàu chất đường bột?",["Gạo tẻ, ngô, khoai, sắn","Thịt bò, cá thu","Mỡ lợn, lạc, vừng","Muối i-ốt, tôm, cua"]);
+CM("Thực phẩm nào sau đây giàu chất béo?",["Mỡ lợn, lạc (đậu phộng), vừng (mè)","Rau ngót, cà chua","Gạo, ngô","Cam, bưởi"]);
+CM("Nhóm thực phẩm nào sau đây giàu vitamin?",["Rau muống, cà rốt, cà chua, cam, bưởi","Gạo tẻ, khoai lang","Mỡ lợn, dầu ăn","Thịt lợn, thịt gà"]);
+CM("Thực phẩm nào sau đây giàu chất khoáng?",["Tôm, cua, cá, sữa, rau dền, muối i-ốt","Gạo tẻ, bánh mì","Dầu ăn, mỡ","Đường kính, kẹo"]);
+CM("Nước có vai trò gì đối với cơ thể?",["Không thuộc 5 nhóm chất dinh dưỡng chính nhưng thiết yếu để duy trì sự sống và trao đổi chất","Là một trong 5 nhóm chất dinh dưỡng chính","Không cần thiết cho cơ thể","Chỉ có tác dụng làm mát"]);
+CM("Thiếu chất đạm kéo dài sẽ dẫn đến",["suy dinh dưỡng, chậm phát triển, giảm sức đề kháng","béo phì","sâu răng","bệnh tim mạch do thừa mỡ"]);
+CM("Ăn quá nhiều chất đường bột, chất béo, đồ chiên rán, nước ngọt có gas dễ dẫn đến",["thừa cân, béo phì, sâu răng, bệnh tim mạch, huyết áp","suy dinh dưỡng","chậm lớn","thiếu máu"]);
+CM("Nguyên tắc nào đúng khi xây dựng bữa ăn hợp lí?",["Có đủ 5 nhóm thực phẩm chính, cân đối theo tháp dinh dưỡng","Chỉ ăn nhiều thịt cá, bỏ qua rau xanh","Ăn càng nhiều đồ ngọt càng tốt","Chỉ ăn một loại thực phẩm yêu thích"]);
+CM("Theo tháp dinh dưỡng, nhóm thực phẩm cần hạn chế là",["dầu, mỡ, đường, muối","rau xanh, quả chín","ngũ cốc","nước"]);
+CM("Lứa tuổi học sinh cần chú ý ăn đủ chất đạm và chất khoáng (canxi) để",["xây dựng tế bào, phát triển xương","giảm cân","giữ ấm cơ thể","tăng mỡ dự trữ"]);
+CM("Người lao động nặng (như thợ xây) cần tăng nhóm thực phẩm nào để đủ năng lượng?",["Nhóm giàu chất đường bột và chất đạm","Nhóm giàu vitamin","Chỉ uống thêm nước","Nhóm giàu chất khoáng"]);
+CM("Người thừa cân, béo phì nên điều chỉnh khẩu phần như thế nào?",["Giảm đồ dầu mỡ, đồ ngọt; tăng rau xanh, trái cây ít ngọt; vận động hợp lí, không nhịn ăn sáng","Nhịn ăn sáng để giảm cân nhanh","Ăn nhiều đồ chiên rán","Uống nhiều nước ngọt có gas"]);
+CM("Thực phẩm tươi sống được chọn khi có đặc điểm",["màu sắc tươi tự nhiên, nguyên vẹn, không dập nát, không héo úa, không có mùi ôi thiu","có mùi lạ, màu sắc sặc sỡ bất thường","bị dập nát nhưng rẻ","đã héo úa, đổi màu"]);
+CM("Bữa ăn của bạn Nam chỉ có cơm và thịt rang, không có rau. Nhận xét nào đúng?",["Bữa ăn thiếu nhóm thực phẩm giàu vitamin và chất xơ, chưa hợp lí","Bữa ăn đã đủ chất","Bữa ăn thừa vitamin","Bữa ăn thiếu chất đường bột"]);
+CM("Bạn Hoa thường xuyên bỏ bữa sáng, ăn nhiều bánh kẹo và uống trà sữa. Thói quen này dễ dẫn đến",["sâu răng, thừa cân hoặc thiếu chất, ảnh hưởng sức khỏe","cơ thể khỏe mạnh hơn","tăng sức đề kháng","phát triển xương tốt hơn"],1);
+CM("Vì sao cần ăn phối hợp nhiều loại thực phẩm trong bữa ăn?",["Mỗi loại thực phẩm có giá trị dinh dưỡng khác nhau, phối hợp giúp cơ thể nhận đủ chất","Để bữa ăn đắt tiền hơn","Để ăn được nhiều hơn","Vì một loại thực phẩm có đủ mọi chất"],1);
+CT("Tình huống: Bữa trưa ở trường của Gấu gồm cơm trắng, cá kho, canh rau ngót và một quả chuối.",["+a) Cơm trắng thuộc nhóm thực phẩm giàu chất đường bột.","+b) Cá kho cung cấp nhiều chất đạm.","+c) Canh rau ngót và chuối cung cấp vitamin, chất khoáng.","-d) Bữa ăn này thiếu hoàn toàn chất đạm."]);
+CT("Tình huống: Bạn Minh 12 tuổi rất thích ăn gà rán, khoai tây chiên và uống nước ngọt có gas, ít ăn rau. Gần đây Minh bị tăng cân nhanh.",["+a) Minh ăn nhiều chất béo và đường nên dễ bị thừa cân, béo phì.","-b) Nước ngọt có gas tốt cho răng và xương.","+c) Minh nên tăng rau xanh, trái cây ít ngọt và vận động thể thao.","-d) Để giảm cân nhanh, Minh nên nhịn ăn sáng."]);
+CT("Thông tin: Thực phẩm được chia thành 5 nhóm chính: giàu chất đạm, giàu chất đường bột, giàu chất béo, giàu vitamin, giàu chất khoáng.",["+a) Gạo tẻ, ngô, khoai thuộc nhóm giàu chất đường bột.","-b) Nước là một trong 5 nhóm chất dinh dưỡng chính.","+c) Chất béo giúp cơ thể hấp thu các vitamin A, D, E, K.","+d) Canxi là chất khoáng giúp xương, răng chắc khỏe."]);
+CT("Tình huống: Mẹ đi chợ mua thực phẩm, thấy một mớ rau héo úa, một miếng thịt có mùi ôi và một con cá mắt trong, mang còn đỏ tươi.",["-a) Nên mua mớ rau héo úa vì giá rẻ.","-b) Miếng thịt có mùi ôi vẫn dùng được nếu nấu thật kĩ.","+c) Con cá mắt trong, mang đỏ tươi là cá tươi.","+d) Nên chọn thực phẩm có màu sắc tự nhiên, nguyên vẹn, không có mùi lạ."]);
+CT("Tình huống: Bố của Lan là thợ xây, làm việc nặng nhọc ngoài trời cả ngày; em trai Lan đang tuổi lớn.",["+a) Bố Lan cần tăng nhóm thực phẩm giàu chất đường bột và chất đạm.","+b) Em trai Lan cần đủ chất đạm và canxi để phát triển xương.","-c) Mọi người trong gia đình cần khẩu phần ăn giống hệt nhau.","+d) Khẩu phần ăn cần phù hợp với độ tuổi, công việc và sức khỏe."],1);
+CS("Dựa vào giá trị dinh dưỡng, thực phẩm được chia thành mấy nhóm chính?","5|năm");
+CS("Chất khoáng nào đặc biệt cần thiết để xương và răng chắc khỏe?","canxi|calcium|can xi");
+
+VL("c5"); /* Các phương pháp bảo quản và chế biến thực phẩm */
+CM("Nguyên nhân chủ yếu làm thực phẩm bị hư hỏng (ôi thiu) là",["vi khuẩn, nấm mốc xâm nhập và phát triển mạnh khi có nhiệt độ, độ ẩm thích hợp","do thực phẩm quá sạch","do để trong tủ lạnh","do được nấu chín"]);
+CM("Bảo quản thực phẩm có vai trò",["ngăn chặn vi sinh vật làm hỏng thực phẩm, giữ tươi ngon và kéo dài thời gian sử dụng","làm thực phẩm nhanh hỏng hơn","làm mất hết chất dinh dưỡng","chỉ để thực phẩm đẹp hơn"]);
+CM("Phương pháp làm lạnh (cấp đông, làm mát) bảo quản thực phẩm nhờ",["nhiệt độ thấp làm chậm hoặc ngừng hoạt động của vi sinh vật","nhiệt độ cao tiêu diệt vi khuẩn","muối nồng độ cao","làm bay hơi nước"]);
+CM("Phương pháp phơi khô, sấy khô bảo quản thực phẩm nhờ",["làm bay hơi nước, giảm lượng nước để ức chế vi sinh vật","dùng nhiệt độ thấp","dùng đường nồng độ cao","ngâm trong giấm"]);
+CM("Phương pháp ướp muối thường dùng để bảo quản",["cá, thịt, trứng","rau sống ăn ngay","sữa tươi","bánh mì"]);
+CM("Làm mứt, siro là phương pháp bảo quản bằng cách",["ngâm đường","ướp muối","làm lạnh","phơi khô"]);
+CM("Muối chua (dưa cải, cà muối) là phương pháp",["vừa bảo quản vừa chế biến, không dùng nhiệt","chế biến có sử dụng nhiệt","chỉ để trang trí","làm lạnh thực phẩm"]);
+CM("Khi bảo quản thịt tươi dùng trong tuần bằng tủ lạnh, cách làm đúng là",["rửa sạch, chia phần nhỏ, bọc kín rồi cấp đông; không cấp đông lại nhiều lần sau rã đông","để cả miếng to, không bọc","rã đông rồi cấp đông lại nhiều lần","để chung với rau sống không bọc"]);
+CM("Cách bảo quản rau tươi trong ngăn mát đúng là",["nhặt bỏ lá úa, để ráo nước, bọc kín, xếp gọn, tránh đè vật nặng","ngâm rau trong nước nhiều ngày","để rau ướt trong túi kín","đè vật nặng lên rau"]);
+CM("Chế biến thực phẩm có tác dụng",["làm thực phẩm chín mềm, dễ tiêu hóa, đảm bảo vệ sinh và tăng hương vị","làm thực phẩm nhanh hỏng","làm mất hết chất dinh dưỡng","chỉ để trang trí món ăn"]);
+CM("Luộc là phương pháp làm chín thực phẩm",["trong nhiều nước sôi","bằng sức nóng hơi nước","trong nhiều chất béo đun sôi","trong lượng nước vừa phải với vị mặn đậm đà"]);
+CM("Hấp (đồ) là phương pháp làm chín thực phẩm",["bằng sức nóng của hơi nước sôi","trong nhiều nước sôi","trong nhiều chất béo","bằng cách trộn với giấm"]);
+CM("Món ăn nào sau đây được chế biến bằng phương pháp kho?",["Thịt kho, cá kho","Rau luộc","Cá rán","Nộm hoa chuối"]);
+CM("Món nào sau đây chế biến không sử dụng nhiệt?",["Salad trộn dầu giấm, nộm, dưa cải muối chua","Thịt luộc","Cá hấp","Cá rán"]);
+CM("Rán (chiên) là làm chín thực phẩm",["trong nhiều chất béo đun sôi ở nhiệt độ cao","trong nhiều nước sôi","bằng hơi nước","bằng cách ướp muối"]);
+CM("Phương pháp chế biến nào giữ được hương vị tự nhiên, ít thất thoát dinh dưỡng và ít dầu mỡ?",["Hấp","Rán","Kho mặn","Nướng cháy cạnh"]);
+CM("Để hạn chế thất thoát vitamin khi sơ chế rau xanh, cần",["rửa sạch rồi mới thái, không ngâm lâu trong nước","thái nhỏ rồi mới rửa nhiều lần","ngâm rau trong nước nhiều giờ","nấu thật lâu cho thật nhừ"]);
+CM("Sau khi nấu chín rau, nên",["ăn ngay sau khi nấu","để qua đêm rồi mới ăn","đun đi đun lại nhiều lần","ngâm vào nước lạnh lâu"]);
+CM("Vì sao không nên thái nhỏ rau rồi mới rửa?",["Vitamin tan trong nước sẽ bị hòa tan và mất đi qua các vết cắt","Vì rau sẽ to ra","Vì rau sẽ nhiều chất béo hơn","Vì rau sẽ lâu chín hơn"],1);
+CM("Người đang muốn giảm cân nên ưu tiên món ăn chế biến bằng phương pháp nào?",["Luộc, hấp","Rán ngập dầu","Chiên giòn","Kho nhiều mỡ"],1);
+CM("Vì sao thịt đã rã đông không nên cấp đông lại nhiều lần?",["Vi khuẩn phát triển trong lúc rã đông, làm thịt kém chất lượng và mất an toàn","Vì thịt sẽ nặng hơn","Vì tủ lạnh sẽ hỏng","Vì thịt sẽ tươi hơn"],1);
+CT("Tình huống: Mẹ mua về 1 kg thịt lợn dùng dần trong tuần và một bó rau cải.",["+a) Thịt nên rửa sạch, chia phần nhỏ, bọc kín rồi cấp đông.","-b) Mỗi lần nấu, nên rã đông cả túi thịt rồi cấp đông lại phần thừa.","+c) Rau cải nên nhặt bỏ lá úa, để ráo nước, bọc kín, cất ngăn mát.","+d) Làm lạnh giúp làm chậm hoạt động của vi sinh vật."]);
+CT("Thông tin: Gia đình bà Năm ở quê thường phơi khô cá, làm mứt từ quả chín, muối dưa cải và cà.",["+a) Phơi khô cá giúp giảm lượng nước, ức chế vi sinh vật.","+b) Làm mứt là bảo quản bằng phương pháp ngâm đường.","+c) Muối dưa cải vừa là bảo quản vừa là chế biến không dùng nhiệt.","-d) Các phương pháp trên đều dùng nhiệt độ thấp để bảo quản."]);
+CT("Tình huống: Bữa tối nhà Gấu có rau muống luộc, cá hấp, thịt kho và nộm hoa chuối.",["+a) Rau muống luộc là món chế biến có sử dụng nhiệt.","+b) Cá hấp được làm chín bằng sức nóng của hơi nước.","-c) Nộm hoa chuối là món chế biến có sử dụng nhiệt.","+d) Thịt kho được làm chín trong lượng nước vừa phải, có vị mặn đậm đà."]);
+CT("Tình huống: Khi nấu canh rau, bạn Hà thái rau thật nhỏ rồi mới rửa nhiều lần, ngâm trong chậu nước suốt 2 giờ và nấu thật lâu.",["-a) Cách làm của Hà giúp giữ được nhiều vitamin trong rau.","+b) Thái nhỏ rồi rửa làm vitamin bị hòa tan và mất đi.","+c) Nên rửa sạch rau trước rồi mới thái.","+d) Nên nấu rau vừa chín tới và ăn ngay sau khi nấu."],1);
+CT("Thông tin: Rán là làm chín thực phẩm trong nhiều chất béo đun sôi; luộc là làm chín trong nhiều nước sôi.",["+a) Món rán thường chứa nhiều chất béo hơn món luộc.","+b) Món luộc thanh đạm, ít chất béo.","-c) Người thừa cân nên ăn nhiều món rán.","+d) Luộc, hấp, kho, rán đều là chế biến có sử dụng nhiệt."]);
+CS("Phương pháp làm chín thực phẩm bằng sức nóng của hơi nước sôi gọi là gì?","hấp|hap|đồ");
+CS("Làm mứt, siro từ quả chín là bảo quản bằng phương pháp gì?","ngâm đường|ngam duong");
+
+/* ---------- TỰ LUẬN ---------- */
+ESSAY("ck_c1","c4","Kể tên 5 nhóm thực phẩm chính. Nêu vai trò dinh dưỡng và 2 thực phẩm tiêu biểu của mỗi nhóm.",["Nhóm giàu chất đạm: xây dựng, tái tạo tế bào, phát triển cơ bắp, tăng sức đề kháng – thịt, cá, trứng, sữa, đậu phụ.","Nhóm giàu chất đường bột: cung cấp năng lượng chủ yếu cho cơ thể – gạo, ngô, khoai, sắn.","Nhóm giàu chất béo: cung cấp năng lượng dự trữ, giữ ấm, hấp thu vitamin A, D, E, K – mỡ lợn, lạc, vừng, dầu ô liu.","Nhóm giàu vitamin: tăng sức đề kháng, phòng bệnh – rau muống, cà rốt, cam, bưởi; nhóm giàu chất khoáng: cấu tạo xương, răng, tạo máu – tôm, cua, sữa, muối i-ốt."]);
+ESSAY("ck_c2","c4","Nêu hậu quả của việc ăn uống thiếu hoặc thừa chất dinh dưỡng. Em cần làm gì để có chế độ ăn uống hợp lí?",["Thiếu chất dinh dưỡng (thiếu chất đạm kéo dài): suy dinh dưỡng, chậm phát triển, giảm sức đề kháng.","Thừa chất đường bột, chất béo, lạm dụng đồ ăn nhanh, nước ngọt có gas: thừa cân, béo phì, sâu răng, bệnh tim mạch, huyết áp.","Ăn đủ 5 nhóm thực phẩm, cân đối theo tháp dinh dưỡng; hạn chế dầu, mỡ, đường, muối.","Ăn đủ bữa (không bỏ bữa sáng), uống đủ nước, kết hợp vận động thể thao."]);
+ESSAY("ck_c3","c4","Nêu các nguyên tắc xây dựng bữa ăn hợp lí. Hãy đề xuất một bữa ăn hợp lí cho gia đình em.",["Có đủ 5 nhóm thực phẩm chính (không chỉ ăn nhiều thịt cá mà bỏ qua rau xanh).","Cân đối tỉ lệ theo tháp dinh dưỡng: ăn đủ rau xanh, quả chín, ngũ cốc; ăn vừa phải chất đạm; hạn chế dầu, mỡ, đường, muối.","Phù hợp độ tuổi, công việc, sức khỏe, điều kiện kinh tế và sở thích của gia đình.","Ví dụ: cơm, cá kho (hoặc thịt luộc), đậu phụ sốt cà chua, canh rau ngót, đĩa rau luộc, tráng miệng quả chuối/cam."]);
+ESSAY("ck_c4","c4","Nêu cách điều chỉnh khẩu phần ăn cho: học sinh, người lao động nặng và người thừa cân, béo phì. Nêu tiêu chí chọn thực phẩm tươi sống.",["Học sinh: cần đủ chất đạm và chất khoáng (canxi) để xây dựng tế bào, phát triển xương.","Người lao động nặng (thợ xây…): tăng nhóm giàu chất đường bột và chất đạm để đủ năng lượng.","Người thừa cân, béo phì: giảm đồ dầu mỡ, ngọt; tăng rau xanh, trái cây ít ngọt; vận động hợp lí, không nhịn ăn sáng.","Thực phẩm tươi sống: màu sắc tươi tự nhiên, nguyên vẹn, không dập nát, không héo úa, không có mùi ôi thiu."]);
+ESSAY("ck_c5","c5","Nêu nguyên nhân làm thực phẩm bị hư hỏng, vai trò của bảo quản thực phẩm và kể tên các phương pháp bảo quản phổ biến.",["Nguyên nhân: ở nhiệt độ thường, vi khuẩn, nấm mốc dễ xâm nhập và phát triển mạnh khi có nhiệt độ, độ ẩm thích hợp.","Vai trò: ngăn chặn vi sinh vật xâm nhập và phát triển làm hỏng thực phẩm, giữ tươi ngon, kéo dài thời gian sử dụng.","Các phương pháp: làm lạnh (cấp đông, làm mát); phơi khô, sấy khô; ướp muối.","Ngâm đường (mứt, siro) hoặc đóng hộp; muối chua (dưa cải, cà muối) – vừa bảo quản vừa chế biến không dùng nhiệt."]);
+ESSAY("ck_c6","c5","Trình bày cách bảo quản thịt tươi và rau tươi bằng phương pháp làm lạnh trong gia đình.",["Làm lạnh dùng nhiệt độ thấp làm chậm hoặc ngừng hoạt động của vi sinh vật.","Thịt tươi dùng trong tuần: rửa sạch, chia phần nhỏ, bọc kín để ngăn đá.","Không cấp đông lại nhiều lần sau khi đã rã đông.","Rau tươi: nhặt bỏ lá úa, để ráo nước, bọc kín, xếp gọn vào ngăn mát, tránh đè vật nặng."]);
+ESSAY("ck_c7","c5","Kể tên các phương pháp chế biến thực phẩm có sử dụng nhiệt và không sử dụng nhiệt. Mỗi phương pháp nêu đặc điểm và một món ăn tiêu biểu.",["Có sử dụng nhiệt – luộc: làm chín trong nhiều nước sôi, món chín mềm, thanh đạm (rau luộc, thịt luộc).","Hấp: làm chín bằng hơi nước sôi, giữ hương vị tự nhiên, ít dầu mỡ (cá hấp, bánh bao); kho: đun trong lượng nước vừa phải, vị mặn đậm đà (thịt kho, cá kho).","Rán (chiên): làm chín trong nhiều chất béo đun sôi ở nhiệt độ cao (cá rán).","Không sử dụng nhiệt: trộn dầu giấm, trộn hỗn hợp (nộm, gỏi), muối chua – tạo vị chua ngọt hài hòa (salad, nộm hoa chuối, dưa cải muối)."]);
+ESSAY("ck_c8","c5","Khi sơ chế và chế biến rau xanh, cần lưu ý những gì để hạn chế thất thoát vitamin? Giải thích.",["Rửa sạch rau trước rồi mới thái.","Không thái nhỏ rồi mới rửa nhiều lần, vì vitamin tan trong nước sẽ bị hòa tan, mất đi qua vết cắt.","Không ngâm rau lâu trong nước.","Nấu vừa chín tới và ăn ngay sau khi nấu, tránh đun lại nhiều lần làm mất vitamin."]);
+
+/* --- 5 đề Công nghệ cuối kì I --- */
+const CN_CK_SETS = (() => {
+  const pool = (l, t) => BANK.filter((q) => q.les === l && q.t === t && q.ck).concat(BANK.filter((q) => q.les === l && q.t === t && !q.ck));
+  const essays = [["ck_c1", "ck_c5", "ck_c8"], ["ck_c2", "ck_c6", "ck_c7"], ["ck_c3", "ck_c5", "ck_c8"], ["ck_c4", "ck_c7", "ck_c6"], ["ck_c1", "ck_c2", "ck_c5"]];
+  const sets = [];
+  for (let d = 0; d < 5; d++) {
+    const mc = [];
+    ["c4", "c5"].forEach((l) => { const list = pool(l, "mc").filter((q) => q.ck); for (let k = 0, got = 0; got < 6 && k < list.length * 2; k++) { const q = list[(d * 6 + k * 4) % list.length]; if (!mc.includes(q.id)) { mc.push(q.id); got++; } } });
+    ["c4", "c5"].forEach((l) => { const list = pool(l, "tf").filter((q) => q.ck); [0, 1].forEach((j) => mc.push(list[(d * 2 + j) % list.length].id)); });
+    sets.push({ no: 101 + d, mc, essays: essays[d], weights: { mc: 0.25, tf: 1, sa: 0.25 }, tfLinear: true });
+  }
+  return sets;
+})();
+
+/* --- Cân đối câu nâng cao: mỗi đề cuối kì có 2–3 câu nâng cao (không đánh dấu), thay bằng câu cùng bài, cùng dạng --- */
+[LS_CK_SETS, KH_CK_SETS, CN_CK_SETS].forEach((sets) => {
+  const byId = {}; BANK.forEach((q) => (byId[q.id] = q));
+  sets.forEach((st, d) => {
+    const used = new Set(st.mc);
+    const nc = () => st.mc.filter((id) => byId[id].lv === 2).length;
+    for (let g = 0; g < 6 && nc() < 2; g++) if (!swapAt(st, byId, used, true, d)) break;
+    for (let g = 0; g < 6 && nc() > 3; g++) if (!swapAt(st, byId, used, false, d)) break;
+  });
+});
+function swapAt(st, byId, used, wantNc, d) {
+  for (let i = st.mc.length - 1; i >= 0; i--) {
+    const old = byId[st.mc[i]];
+    if (old.t === "sa" || (old.lv === 2) === wantNc) continue;
+    const all = BANK.filter((q) => q.les === old.les && q.t === old.t && (q.lv === 2) === wantNc && !used.has(q.id));
+    const cands = all.some((q) => q.ck) ? all.filter((q) => q.ck) : all;
+    if (!cands.length) continue;
+    const pick = cands[(d + i) % cands.length];
+    used.add(pick.id); st.mc[i] = pick.id; return true;
+  }
+  return false;
+}
 
 /* ================= CẤU HÌNH ================= */
 const SUBJECTS = {
@@ -4780,7 +5194,7 @@ const MODES = {
 };
 const PASS = 5; // điểm tối thiểu để hoàn thành một bài
 // Bài đã học trên lớp (mặc định do phụ huynh báo ngày 31/10/2026); chỉnh được trên trang.
-const LEARNED_DEFAULT = { ls_s: "s8", ls_d: "d6", kh: "k13", cn: "c3", gd: "g3", th: "t4" };
+const LEARNED_DEFAULT = { ls_s: "s10", ls_d: "d13", kh: "k20", cn: "c5", gd: "g3", th: "t4" };
 const TRACKS = { ls: [["ls_s", "Lịch sử"], ["ls_d", "Địa lí"]], kh: [["kh", ""]], cn: [["cn", ""]], gd: [["gd", ""]], th: [["th", ""]] };
 const LESSON_TOTAL = 20; // số câu một lượt ôn theo bài
 const LESSON_OWN_MAX = 14; // tối đa số câu của chính bài đó, còn lại ôn bài trước
@@ -5088,10 +5502,14 @@ function scopeLessons(mode, subj) {
 }
 const DC_SETS = { gd: typeof GD_GK_SETS !== "undefined" ? GD_GK_SETS : null, ls: typeof LS_GK_SETS !== "undefined" ? LS_GK_SETS : null, th: typeof TH_GK_SETS !== "undefined" ? TH_GK_SETS : null, cn: typeof CN_GK_SETS !== "undefined" ? CN_GK_SETS : null, kh: typeof KH_GK_SETS !== "undefined" ? KH_GK_SETS : null };
 const DC_NAME = { gd: "Giáo dục công dân", ls: "Lịch sử và Địa lí", th: "Tin học", cn: "Công nghệ", kh: "Khoa học tự nhiên" };
-const hasDC = (mode, subj) => mode === "gk" && store.hk === 1 && !!DC_SETS[subj];
+const CK_SETS = { ls: typeof LS_CK_SETS !== "undefined" ? LS_CK_SETS : null, kh: typeof KH_CK_SETS !== "undefined" ? KH_CK_SETS : null, cn: typeof CN_CK_SETS !== "undefined" ? CN_CK_SETS : null };
+const setsFor = (mode, subj) => (mode === "ck" ? CK_SETS[subj] : DC_SETS[subj]);
+const getSet = (subj, no) => (no > 100 ? (CK_SETS[subj] || [])[no - 101] : (DC_SETS[subj] || [])[no - 1]);
+const setLabel = (no) => (no > 100 ? "Đề cương cuối kì" : "Đề cương giữa kì") + " · Đề " + (no % 100);
+const hasDC = (mode, subj) => store.hk === 1 && ((mode === "gk" && !!DC_SETS[subj]) || (mode === "ck" && !!CK_SETS[subj]));
 const setSubjOf = (h) => h.setSubj || "gd";
 const tabOf = (mode) => { const t = sel.tabs && sel.tabs[mode]; if (t === "dc" && hasDC(mode, sel.subj)) return "dc"; return t === "pick" ? "pick" : "all"; };
-const setQuestions = (subj, no) => shuffle(DC_SETS[subj][no - 1].mc.map((id) => BY_ID[id]).filter(Boolean)).sort((a, b) => ({ mc: 0, tf: 1, sa: 2 }[a.t] - { mc: 0, tf: 1, sa: 2 }[b.t])).map(prepare);
+const setQuestions = (subj, no) => shuffle(getSet(subj, no).mc.map((id) => BY_ID[id]).filter(Boolean)).sort((a, b) => ({ mc: 0, tf: 1, sa: 2 }[a.t] - { mc: 0, tf: 1, sa: 2 }[b.t])).map(prepare);
 const pickKey = (mode, subj) => mode + "-" + subj;
 
 function streak() {
@@ -5302,17 +5720,17 @@ function renderHome() {
     const head = `<div class="sec-row"><h2 class="sec">3. Phạm vi ${isK ? "kiểm tra" : "ôn"}</h2>${isK && tab === "all" ? "" : hkToggle}</div>${tabs}`;
     if (tab === "dc") {
       body = `${head}
-        <p class="hint">5 đề ôn theo đề cương giữa kì I của trường, cấu trúc như đề thật: trắc nghiệm (${DC_SETS[sel.subj][0].tnPts || 7} điểm) và tự luận (${DC_SETS[sel.subj][0].essayPts || 3} điểm)${sel.subj === "ls" ? ", gồm cả phần Lịch sử và Địa lí" : ""}. Làm xong phần trắc nghiệm, con làm tự luận rồi xem gợi ý để tự chấm.</p>
-        <ul class="sets">${DC_SETS[sel.subj].map((st) => {
+        <p class="hint">5 đề ôn theo đề cương ${sel.mode === "ck" ? "cuối" : "giữa"} kì I của trường, cấu trúc như đề thật: trắc nghiệm (${setsFor(sel.mode, sel.subj)[0].tnPts || 7} điểm) và tự luận (${setsFor(sel.mode, sel.subj)[0].essayPts || 3} điểm)${sel.subj === "ls" ? ", gồm cả phần Lịch sử và Địa lí" : ""}. Làm xong phần trắc nghiệm, con làm tự luận rồi xem gợi ý để tự chấm.</p>
+        <ul class="sets">${setsFor(sel.mode, sel.subj).map((st) => {
           const hs = store.hist.filter((h) => h.set === st.no && setSubjOf(h) === sel.subj);
           const best = hs.length ? Math.max(...hs.map((h) => scoreOf(h))) : null;
           return `<li class="set ${best !== null && best >= PASS ? "ok" : ""}">
             <button class="set-main" data-set="${st.no}" id="set-${st.no}">
-              <span class="set-no">${best !== null && best >= PASS ? ICON.check : st.no}</span>
-              <span class="set-title"><b>Đề số ${st.no}</b><small>${st.mc.length} câu trắc nghiệm · ${st.essays.length} câu tự luận</small></span>
+              <span class="set-no">${best !== null && best >= PASS ? ICON.check : st.no % 100}</span>
+              <span class="set-title"><b>Đề số ${st.no % 100}</b><small>${st.mc.length} câu trắc nghiệm · ${st.essays.length} câu tự luận</small></span>
               <span class="les-state">${best === null ? "Chưa làm" : "Cao nhất " + fmt1(best) + " đ · " + hs.length + " lượt"}</span>
             </button>
-            <button class="les-print" data-setprint="${st.no}" id="setprint-${st.no}" aria-label="Tải Đề số ${st.no} dạng Word">${ICON.print}</button>
+            <button class="les-print" data-setprint="${st.no}" id="setprint-${st.no}" aria-label="Tải Đề số ${st.no % 100} dạng Word">${ICON.print}</button>
           </li>`; }).join("")}</ul>`;
     } else if (tab === "all") {
       const st = hkStages(sel.mode, store.hk);
@@ -5419,8 +5837,8 @@ function toast(msg) {
 
 /* ================= LÀM BÀI ================= */
 function startSet(subj, no) {
-  const st = DC_SETS[subj][no - 1];
-  startSession("gk", subj, setQuestions(subj, no), null, null, { set: no, essays: st.essays.map((id) => ESSAYS[id]), weights: st.weights || null, tfLinear: !!st.tfLinear, tnPts: st.tnPts || 7, essayPts: st.essayPts || 3, exam: true, essayAns: st.essays.map(() => "") });
+  const st = getSet(subj, no);
+  startSession(no > 100 ? "ck" : "gk", subj, setQuestions(subj, no), null, null, { set: no, essays: st.essays.map((id) => ESSAYS[id]), weights: st.weights || null, tfLinear: !!st.tfLinear, tnPts: st.tnPts || 7, essayPts: st.essayPts || 3, exam: true, essayAns: st.essays.map(() => "") });
 }
 function startSession(mode, subj, qs, lesId, pickIds, extra) {
   const questions = qs || pickQuestions(mode, subj, lesId, pickIds);
@@ -5433,7 +5851,7 @@ function startSession(mode, subj, qs, lesId, pickIds, extra) {
 const pagesOf = (s) => s.qs.length + (s.exam ? s.essays.length : 0);
 function quizTitle(s) {
   if (s.les) return lesShort(LES[s.les]) + " · " + SUBJECTS[s.subj].short;
-  if (s.set) return "Đề cương giữa kì · Đề " + s.set;
+  if (s.set) return setLabel(s.set);
   if (s.pick) return MODES[s.mode].name + " · " + s.pick.length + " bài · " + SUBJECTS[s.subj].short;
   return MODES[s.mode].name + " · " + SUBJECTS[s.subj].short;
 }
@@ -5850,7 +6268,7 @@ function redoWrongOf(h) {
   if (qs.length) startSession("redo", h.s, shuffle(qs));
 }
 function redoAllOf(h) {
-  if (h.set && DC_SETS[h.setSubj || h.s]) { startSet(h.setSubj || h.s, h.set); return; }
+  if (h.set && getSet(h.setSubj || h.s, h.set)) { startSet(h.setSubj || h.s, h.set); return; }
   if (h.qa && h.qa.length) { startSession(h.m === "redo" ? "redo" : h.m, h.s, shuffle(h.qa.map((x) => BY_ID[x[0]]).filter(Boolean).map(prepare)), h.les || null); return; }
   startSession(h.m === "redo" ? "kttx" : h.m, h.s, null, h.les || null);
 }
@@ -5890,7 +6308,7 @@ function renderReview(t) {
 }
 function histLabel(h) {
   if (h.les && LES[h.les]) return lesShort(LES[h.les]);
-  if (h.set) return "Đề cương giữa kì – Đề " + h.set;
+  if (h.set) return setLabel(h.set).replace(" · ", " – ");
   if (h.pick && MODES[h.m]) return MODES[h.m].name + " (" + h.pick + " bài)";
   return MODES[h.m] ? MODES[h.m].name : h.m;
 }
@@ -6056,14 +6474,14 @@ async function exportDocx(mode, subj, lesId, pickIds, setNo) {
   const qs = setNo ? setQuestions(subj, setNo) : pickQuestions(mode, subj, lesId, pickIds);
   if (!qs.length) return;
   const key = setNo ? "set-" + subj + setNo : mode === "bai" ? "bai-" + lesId : mode + "-" + subj + (mode === "kttx" ? "" : "-hk" + store.hk);
-  const no = setNo || (store.pr[key] || 0) + 1;
-  const title = setNo ? "Đề ôn tập giữa kì " + DC_NAME[subj] + " – Đề số " + setNo : docTitle(mode, subj, lesId, no, pickIds);
-  const essays = setNo ? DC_SETS[subj][setNo - 1].essays.map((id) => ESSAYS[id]) : [];
+  const no = setNo ? setNo % 100 : (store.pr[key] || 0) + 1;
+  const title = setNo ? "Đề ôn tập " + (setNo > 100 ? "cuối" : "giữa") + " kì " + DC_NAME[subj] + " – Đề số " + (setNo % 100) : docTitle(mode, subj, lesId, no, pickIds);
+  const essays = setNo ? getSet(subj, setNo).essays.map((id) => ESSAYS[id]) : [];
   const parts = { mc: qs.filter((q) => q.t === "mc"), tf: qs.filter((q) => q.t === "tf"), sa: qs.filter((q) => q.t === "sa") };
   let body = para(title, { b: 1, center: 1, after: 160 });
   let n = 0; const keyLines = [];
-  const wts = setNo ? DC_SETS[subj][setNo - 1].weights : null;
-  if (setNo) body += para("I. TRẮC NGHIỆM (" + (wts && DC_SETS[subj][setNo - 1].tnPts || 7) + " điểm)", { b: 1, before: 120, keep: 1 });
+  const wts = setNo ? getSet(subj, setNo).weights : null;
+  if (setNo) body += para("I. TRẮC NGHIỆM (" + (wts && getSet(subj, setNo).tnPts || 7) + " điểm)", { b: 1, before: 120, keep: 1 });
   const heads = setNo ? { mc: "Phần 1. Trắc nghiệm nhiều phương án lựa chọn" + (wts ? " (mỗi câu " + wts.mc.toLocaleString("vi-VN") + " điểm)" : ""), tf: "Phần 2. Trắc nghiệm đúng – sai" + (wts ? (wts.tfLinear ? " (mỗi câu có 4 ý a, b, c, d; mỗi ý đúng " + (wts.tf / 4).toLocaleString("vi-VN") + " điểm)" : " (mỗi câu " + fmt1(wts.tf) + " điểm; mỗi câu có 4 ý a, b, c, d)") : ""), sa: "Phần 3. Điền khuyết / trả lời ngắn" } : { mc: "PHẦN I. Câu trắc nghiệm nhiều phương án lựa chọn", tf: "PHẦN II. Câu trắc nghiệm đúng – sai", sa: "PHẦN III. Câu trắc nghiệm trả lời ngắn" };
   ["mc", "tf", "sa"].forEach((t) => {
     if (!parts[t].length) return;
@@ -6077,10 +6495,10 @@ async function exportDocx(mode, subj, lesId, pickIds, setNo) {
     });
   });
   if (essays.length) {
-    body += para("II. TỰ LUẬN (" + (DC_SETS[subj][setNo - 1].essayPts || 3) + " điểm)", { b: 1, before: 160, keep: 1 });
+    body += para("II. TỰ LUẬN (" + (getSet(subj, setNo).essayPts || 3) + " điểm)", { b: 1, before: 160, keep: 1 });
     essays.forEach((e, k) => {
       const lines = e.q.split("\n");
-      body += para([["Câu " + (k + 1) + " (" + fmt1((DC_SETS[subj][setNo - 1].essayPts || 3) / essays.length) + " điểm). ", true], [lines[0], false]], { before: 60 });
+      body += para([["Câu " + (k + 1) + " (" + fmt1((getSet(subj, setNo).essayPts || 3) / essays.length) + " điểm). ", true], [lines[0], false]], { before: 60 });
       lines.slice(1).forEach((ln) => (body += para(ln, { ind: 360 })));
       for (let r = 0; r < 6; r++) body += para("………………………………………………………………………………………………………………");
     });
@@ -6104,7 +6522,7 @@ async function exportDocx(mode, subj, lesId, pickIds, setNo) {
     zip.file("word/styles.xml", '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman" w:eastAsia="Times New Roman"/><w:sz w:val="26"/><w:szCs w:val="26"/><w:lang w:val="vi-VN"/></w:rPr></w:rPrDefault></w:docDefaults></w:styles>');
     zip.file("word/document.xml", doc);
     const blob = await zip.generateAsync({ type: "blob" });
-    const base = setNo ? (subj === "ls" ? "Su-Dia" : "GDCD") + "-De-cuong-giua-ki" : mode === "bai" ? SUBJECTS[subj].short + "-" + lesShort(LES[lesId]) : SUBJECTS[subj].short + "-" + MODES[mode].name;
+    const base = setNo ? ({ ls: "Su-Dia", kh: "KHTN", cn: "Cong-nghe", gd: "GDCD", th: "Tin-hoc" }[subj]) + "-De-cuong-" + (setNo > 100 ? "cuoi" : "giua") + "-ki-De-" + (setNo % 100) : mode === "bai" ? SUBJECTS[subj].short + "-" + lesShort(LES[lesId]) : SUBJECTS[subj].short + "-" + MODES[mode].name;
     const fname = plain(base).replace(/[^A-Za-z0-9]+/g, "-").replace(/^-|-$/g, "") + "-de-" + no + ".docx";
     await dl.save({ filename: fname, data: blob });
     if (!setNo) store.pr[key] = no;
@@ -6141,7 +6559,7 @@ initCloud();
 initSheetReader();
 if (FILE_MODE) startParent();
 /* Bản web (GitHub): tự lấy bản mới nhất khi có cập nhật, tránh trình duyệt giữ bản cũ */
-const APP_VER = "1795943777";
+const APP_VER = "1797166409";
 if (FILE_MODE && /^https?:/.test(location.protocol) && APP_VER !== "__" + "VER__") {
   setTimeout(async () => {
     try {
