@@ -401,6 +401,15 @@ function pickQuestions(mode, subj, lesId, pickIds) {
   }
   const need = MODES[mode].need;
   const total = need.mc + need.tf + need.sa;
+  if (subj === "to" && !(pickIds && pickIds.length)) { // Toán: trộn đều các chủ đề theo tỉ lệ số câu mỗi chủ đề
+    const byLes = {}; pool.forEach((q) => (byLes[q.les] = byLes[q.les] || []).push(q));
+    const keys = Object.keys(byLes); let mix = [];
+    keys.forEach((k) => mix.push(...bestOf(byLes[k], Math.max(2, Math.round(total * byLes[k].length / pool.length)), attemptNo)));
+    if (mix.length > total) mix = shuffle(mix).slice(0, total);
+    if (mix.length < total) mix = mix.concat(bestOf(pool.filter((q) => !mix.includes(q)), total - mix.length, attemptNo));
+    if (ADV_CAP[mode]) capAdv(mix, pool, ADV_CAP[mode], attemptNo);
+    return shuffle(mix).map(prepare);
+  }
   let chosen = [];
   {
     ["mc", "tf", "sa"].forEach((type) => {
@@ -519,7 +528,7 @@ function renderHome() {
   const wd = ["CN", "T2", "T3", "T4", "T5", "T6", "T7"];
   const dl = kttxLessons(sel.subj);
   const isTest = sel.mode !== "bai";
-  const tab = tabOf(sel.mode);
+  let tab = tabOf(sel.mode);
   const picks = isTest ? (sel.pick[pickKey(sel.mode, sel.subj)] || []).filter((id) => LES[id]) : [];
   const scope = isTest ? scopeLessons(sel.mode, sel.subj) : [];
   const hkToggle = `<div class="hk" role="group" aria-label="Học kì">
@@ -535,11 +544,13 @@ function renderHome() {
   } else {
     const n = sel.mode === "kttx" ? 20 : sel.mode === "gk" ? 25 : 30;
     const isK = sel.mode === "kttx";
+    const mixTo = sel.subj === "to" && sel.mode === "ck"; // Toán ôn cuối kì: trộn các chủ đề, không chọn theo chủ đề
+    if (mixTo && tab === "pick") tab = "all";
     const hkName = store.hk === 1 ? "I" : "II";
-    const tabs = `<div class="tabs ${hasDC(sel.mode, sel.subj) ? "tabs3" : ""}" role="tablist">
-        <button role="tab" class="${tab === "all" ? "on" : ""}" data-tab="all" id="tab-all" aria-selected="${tab === "all"}">${isK ? "Tất cả bài đã học" : hasDC(sel.mode, sel.subj) ? "Bài đã học" : "Theo bài đã học"} <em>${scope.length}</em></button>
-        <button role="tab" class="${tab === "pick" ? "on" : ""}" data-tab="pick" id="tab-pick" aria-selected="${tab === "pick"}">${hasDC(sel.mode, sel.subj) ? "Chọn bài" : "Chọn theo bài"}${picks.length ? ` <em>${picks.length}</em>` : ""}</button>
-        ${hasDC(sel.mode, sel.subj) ? `<button role="tab" class="${tab === "dc" ? "on" : ""}" data-tab="dc" id="tab-dc" aria-selected="${tab === "dc"}">Đề cương <em>${setsFor(sel.mode, sel.subj).length}</em></button>` : ""}
+    const tabs = `<div class="tabs ${hasDC(sel.mode, sel.subj) && !mixTo ? "tabs3" : ""}" role="tablist">
+        <button role="tab" class="${tab === "all" ? "on" : ""}" data-tab="all" id="tab-all" aria-selected="${tab === "all"}">${mixTo ? "Đề trộn" : isK ? "Tất cả bài đã học" : hasDC(sel.mode, sel.subj) ? "Bài đã học" : "Theo bài đã học"}${mixTo ? "" : ` <em>${scope.length}</em>`}</button>
+        ${mixTo ? "" : `<button role="tab" class="${tab === "pick" ? "on" : ""}" data-tab="pick" id="tab-pick" aria-selected="${tab === "pick"}">${hasDC(sel.mode, sel.subj) ? "Chọn bài" : "Chọn theo bài"}${picks.length ? ` <em>${picks.length}</em>` : ""}</button>`}
+        ${hasDC(sel.mode, sel.subj) ? `<button role="tab" class="${tab === "dc" ? "on" : ""}" data-tab="dc" id="tab-dc" aria-selected="${tab === "dc"}">${mixTo ? "Đề ôn thi" : "Đề cương"} <em>${setsFor(sel.mode, sel.subj).length}</em></button>` : ""}
       </div>`;
     const head = `<div class="sec-row"><h2 class="sec">3. Phạm vi ${isK ? "kiểm tra" : "ôn"}</h2>${isK && tab === "all" ? "" : hkToggle}</div>${tabs}`;
     if (tab === "dc") {
@@ -560,7 +571,9 @@ function renderHome() {
       const st = hkStages(sel.mode, store.hk);
       const range = LESSONS.filter((l) => l.s === sel.subj && st.includes(l.k));
       const allLearned = scope.length === range.length || range.every((l) => scope.includes(l));
-      const note = sel.mode === "gk" && store.hk === 1
+      const note = mixTo
+        ? `Mỗi lượt ${n} câu trắc nghiệm trộn lẫn cả 7 chủ đề Toán học kì I (số tự nhiên, chia hết, ƯCLN – BCNN, số nguyên, hình học, đối xứng), không chia theo chủ đề. Câu con làm sai sẽ được hỏi lại.`
+        : sel.mode === "gk" && store.hk === 1
         ? `Đề trộn ${n} câu từ <b>${scope.length}</b> bài trong phạm vi kiểm tra giữa kì I (${esc(rangeText(sel.mode))}).`
         : isK
         ? `Đề trộn ${n} câu từ <b>${scope.length}</b> bài con đã học từ đầu năm đến nay. Bài nào con ôn thêm ở mục Ôn bài nào sẽ tự được cộng vào.`
@@ -569,7 +582,7 @@ function renderHome() {
           : `Đề trộn ${n} câu từ <b>${scope.length}</b> bài con đã học trong phạm vi ${MODES[sel.mode].name.toLowerCase()} học kì ${hkName} (${esc(rangeText(sel.mode))}). Bài nào con ôn thêm trong phạm vi này sẽ tự được cộng vào.`;
       body = `${head}
         <p class="hint">${note}</p>
-        <div class="tags">${scope.map((l) => `<span class="tagbox">${esc(lesShort(l))}</span>`).join("")}</div>
+        ${mixTo ? "" : `<div class="tags">${scope.map((l) => `<span class="tagbox">${esc(lesShort(l))}</span>`).join("")}</div>`}
         <div class="start-row">
           <button class="btn-start" id="btn-start" ${scope.length ? "" : "disabled"}>Bắt đầu ${isK ? "kiểm tra" : "làm bài"} ${ICON.arrow}</button>
           ${pending ? `<p class="hint">Có <b>${pending}</b> câu môn này con làm sai lần trước. Các câu này sẽ được hỏi lại.</p>` : ""}
