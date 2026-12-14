@@ -6,6 +6,7 @@ const SUBJECTS = {
   gd: { name: "Giáo dục công dân", short: "GDCD", c: "var(--c-gd)" },
   th: { name: "Tin học", short: "Tin học", c: "var(--c-th)" },
   to: { name: "Toán", short: "Toán", c: "var(--c-to)" },
+  ta: { name: "Tiếng Anh", short: "Tiếng Anh", c: "var(--c-ta)" },
 };
 const MODES = {
   bai: { name: "Ôn bài nào", desc: "20 câu · bài đó + ôn lại bài trước" },
@@ -17,8 +18,8 @@ const MODES = {
 };
 const PASS = 5; // điểm tối thiểu để hoàn thành một bài
 // Bài đã học trên lớp (mặc định do phụ huynh báo ngày 31/10/2026); chỉnh được trên trang.
-const LEARNED_DEFAULT = { ls_s: "s10", ls_d: "d13", kh: "k20", cn: "c5", gd: "g3", th: "t4", to: "m7" };
-const TRACKS = { ls: [["ls_s", "Lịch sử"], ["ls_d", "Địa lí"]], kh: [["kh", ""]], cn: [["cn", ""]], gd: [["gd", ""]], th: [["th", ""]], to: [["to", ""]] };
+const LEARNED_DEFAULT = { ls_s: "s10", ls_d: "d13", kh: "k20", cn: "c5", gd: "g3", th: "t4", to: "m7", ta: "e5" };
+const TRACKS = { ls: [["ls_s", "Lịch sử"], ["ls_d", "Địa lí"]], kh: [["kh", ""]], cn: [["cn", ""]], gd: [["gd", ""]], th: [["th", ""]], to: [["to", ""]], ta: [["ta", ""]] };
 const LESSON_TOTAL = 20; // số câu một lượt ôn theo bài
 const LESSON_OWN_MAX = 14; // tối đa số câu của chính bài đó, còn lại ôn bài trước
 const EXAM_MIN = 45; // phút làm bài cho mỗi đề ôn giữa kì (tab Đề cương)
@@ -27,7 +28,7 @@ const exMin = (s) => (s && EXAM_MIN_BY[s.subj]) || EXAM_MIN;
 const QSEC = 60; // giây tối đa cho câu chọn đáp án và trả lời ngắn
 const QSEC_TF = 120; // giây tối đa cho câu đúng – sai (4 ý)
 const QSEC_TO = 120; // Toán: 2 phút mỗi câu vì cần tính toán
-const qSec = (q) => (q && q.t === "tf" ? QSEC_TF : q && q.s === "to" ? QSEC_TO : QSEC);
+const qSec = (q) => (q && q.s === "ta" ? (q.t === "tf" ? 180 : q.ctx || q.t === "sa" ? 90 : QSEC) : q && q.t === "tf" ? QSEC_TF : q && q.s === "to" ? QSEC_TO : QSEC);
 const restSec = (s) => s.qs.reduce((n, q, j) => n + (j === s.i ? 0 : s.left ? Math.max(0, Math.ceil(s.left[j] / 1000)) : j > s.i ? qSec(q) : 0), 0);
 const TYPE_LABEL = { mc: "Chọn 1 đáp án đúng", tf: "Chọn Đúng hoặc Sai cho từng ý", sa: "Điền đáp án ngắn" };
 const BY_ID = Object.fromEntries(BANK.map((q) => [q.id, q]));
@@ -295,14 +296,14 @@ async function initCloudInner() {
 
 /* ================= TIỆN ÍCH ================= */
 const $ = (s) => document.querySelector(s);
-const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])).replace(/⟨([^⟩]*)⟩/g, "<u>$1</u>");
 const shuffle = (arr) => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const dayKey = (t) => { const d = new Date(t); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
 const fmt1 = (x) => (Math.round(x * 10) / 10).toLocaleString("vi-VN");
 const reduceMotion = () => window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-const lesNum = (l) => { const m = l.title.match(/^(?:Bài|Chủ đề) (\d+)/); return m ? m[1] : "?"; };
+const lesNum = (l) => { const m = l.title.match(/^(?:Bài|Chủ đề|Unit) (\d+)/); return m ? m[1] : "?"; };
 const lesName = (l) => l.title.replace(/^Bài \d+\.\s*/, "");
-const lesShort = (l) => (l.s === "ls" ? (l.part === "Lịch sử" ? "Sử " : "Địa ") : "") + (l.s === "to" ? "Chủ đề " : "Bài ") + lesNum(l);
+const lesShort = (l) => (l.s === "ls" ? (l.part === "Lịch sử" ? "Sử " : "Địa ") : "") + (l.s === "to" ? "Chủ đề " : l.s === "ta" ? "Unit " : "Bài ") + lesNum(l);
 const hkStages = (mode, hk) => (mode === "gk" ? [hk === 1 ? 1 : 3] : hk === 1 ? [1, 2] : [3, 4]);
 const doneLessons = (subj) => LESSONS.filter((l) => l.s === subj && (store.done[l.id] || 0) >= PASS);
 const trackOf = (l) => (l.s === "ls" ? (l.part === "Lịch sử" ? "ls_s" : "ls_d") : l.s);
@@ -325,15 +326,15 @@ function scopeLessons(mode, subj) {
   return learned.length ? learned : range;
 }
 const DC_SETS = { gd: typeof GD_GK_SETS !== "undefined" ? GD_GK_SETS : null, ls: typeof LS_GK_SETS !== "undefined" ? LS_GK_SETS : null, th: typeof TH_GK_SETS !== "undefined" ? TH_GK_SETS : null, cn: typeof CN_GK_SETS !== "undefined" ? CN_GK_SETS : null, kh: typeof KH_GK_SETS !== "undefined" ? KH_GK_SETS : null };
-const DC_NAME = { gd: "Giáo dục công dân", ls: "Lịch sử và Địa lí", th: "Tin học", cn: "Công nghệ", kh: "Khoa học tự nhiên", to: "Toán" };
-const CK_SETS = { ls: typeof LS_CK_SETS !== "undefined" ? LS_CK_SETS : null, kh: typeof KH_CK_SETS !== "undefined" ? KH_CK_SETS : null, cn: typeof CN_CK_SETS !== "undefined" ? CN_CK_SETS : null, to: typeof TO_CK_SETS !== "undefined" ? TO_CK_SETS : null };
+const DC_NAME = { gd: "Giáo dục công dân", ls: "Lịch sử và Địa lí", th: "Tin học", cn: "Công nghệ", kh: "Khoa học tự nhiên", to: "Toán", ta: "Tiếng Anh" };
+const CK_SETS = { ls: typeof LS_CK_SETS !== "undefined" ? LS_CK_SETS : null, kh: typeof KH_CK_SETS !== "undefined" ? KH_CK_SETS : null, cn: typeof CN_CK_SETS !== "undefined" ? CN_CK_SETS : null, to: typeof TO_CK_SETS !== "undefined" ? TO_CK_SETS : null, ta: typeof TA_SETS !== "undefined" ? TA_SETS : null };
 const setsFor = (mode, subj) => (mode === "ck" ? CK_SETS[subj] : DC_SETS[subj]);
 const getSet = (subj, no) => (no > 100 ? (CK_SETS[subj] || [])[no - 101] : (DC_SETS[subj] || [])[no - 1]);
-const setLabel = (no, subj) => (subj === "to" ? "Đề ôn thi cuối kì" : no > 100 ? "Đề cương cuối kì" : "Đề cương giữa kì") + " · Đề " + (no % 100);
+const setLabel = (no, subj) => (subj === "ta" && getSet(subj, no) ? "Tiếng Anh · " + getSet(subj, no).name : null) || (subj === "to" ? "Đề ôn thi cuối kì" : no > 100 ? "Đề cương cuối kì" : "Đề cương giữa kì") + " · Đề " + (no % 100);
 const hasDC = (mode, subj) => store.hk === 1 && ((mode === "gk" && !!DC_SETS[subj]) || (mode === "ck" && !!CK_SETS[subj]));
 const setSubjOf = (h) => h.setSubj || "gd";
 const tabOf = (mode) => { const t = sel.tabs && sel.tabs[mode]; if (t === "dc" && hasDC(mode, sel.subj)) return "dc"; return t === "pick" ? "pick" : "all"; };
-const setQuestions = (subj, no) => (getSet(subj, no).keepOrder ? (x) => x : shuffle)(getSet(subj, no).mc.map((id) => BY_ID[id]).filter(Boolean)).sort((a, b) => ({ mc: 0, tf: 1, sa: 2 }[a.t] - { mc: 0, tf: 1, sa: 2 }[b.t])).map(prepare);
+const setQuestions = (subj, no) => (getSet(subj, no).keepOrder ? (x) => x : shuffle)(getSet(subj, no).mc.map((id) => BY_ID[id]).filter(Boolean)).sort((a, b) => (getSet(subj, no).exact ? 0 : { mc: 0, tf: 1, sa: 2 }[a.t] - { mc: 0, tf: 1, sa: 2 }[b.t])).map(prepare);
 const pickKey = (mode, subj) => mode + "-" + subj;
 
 function streak() {
@@ -467,7 +468,8 @@ function gradeOne(q, ans) {
   if (numeric) { cand = String(ans || "").replace(/[^\d.,]/g, ""); if (/^\d{1,3}(\.\d{3})+$/.test(cand)) cand = cand.replace(/\./g, ""); cand = cand.replace(/,/g, "."); }
   else cand = norm(ans);
   const keys = q.a.map((x) => (numeric ? x.replace(/,/g, ".") : norm(x)));
-  const ok = !!cand && (keys.includes(cand) || (!numeric && keys.map(plain).includes(plain(cand))));
+  let ok = !!cand && (keys.includes(cand) || (!numeric && keys.map(plain).includes(plain(cand))));
+  if (!ok && cand && q.kw) ok = q.kw.every((g) => g.split("/").some((k) => cand.includes(norm(k)))); // Tiếng Anh: câu trả lời đủ ý chính
   return { pts: ok ? 1 : 0, ok };
 }
 
@@ -537,7 +539,22 @@ function renderHome() {
       <button class="${store.hk === 2 ? "on" : ""}" data-hk="2" id="hk-2">II</button>
     </div>`;
   let body = "";
-  if (sel.mode === "bai") {
+  const isTA = sel.subj === "ta";
+  if (isTA) {
+    body = `<h2 class="sec">2. Chọn đề Tiếng Anh</h2>
+      <p class="hint">Các đề cô giao, làm đúng thứ tự câu như đề gốc, không trộn. Câu đọc hiểu có đoạn văn hiện phía trên câu hỏi. Mỗi câu chọn đáp án tối đa 1 phút (câu có đoạn văn hoặc điền từ 1,5 phút, câu đúng – sai 3 phút). Biểu tượng máy in để tải đề Word.</p>
+      <ul class="sets">${TA_SETS.map((st) => {
+        const hs = store.hist.filter((h) => h.set === st.no && setSubjOf(h) === "ta");
+        const best = hs.length ? Math.max(...hs.map((h) => scoreOf(h))) : null;
+        return `<li class="set ${best !== null && best >= PASS ? "ok" : ""}">
+          <button class="set-main" data-set="${st.no}" id="set-${st.no}">
+            <span class="set-no">${best !== null && best >= PASS ? ICON.check : st.no % 100}</span>
+            <span class="set-title"><b>${esc(st.name)}</b><small>${st.mc.length} câu</small></span>
+            <span class="les-state">${best === null ? "Chưa làm" : "Cao nhất " + fmt1(best) + " đ · " + hs.length + " lượt"}</span>
+          </button>
+          <button class="les-print" data-setprint="${st.no}" id="setprint-${st.no}" aria-label="Tải đề ${esc(st.name)} dạng Word">${ICON.print}</button>
+        </li>`; }).join("")}</ul>`;
+  } else if (sel.mode === "bai") {
     body = `<div class="sec-row"><h2 class="sec">3. Chọn bài</h2>${hkToggle}</div>
       <p class="hint">Mỗi lượt 20 câu: câu của bài đó và vài câu ôn lại bài trước. Mỗi câu tối đa ${(sel.subj === "to" ? QSEC_TO : QSEC) / 60} phút, câu đúng – sai (4 ý) ${QSEC_TF / 60} phút. Đạt từ ${PASS} điểm là hoàn thành bài. Biểu tượng máy in để tải đề Word.</p>
       ${lessonListHTML()}`;
@@ -631,20 +648,20 @@ function renderHome() {
     <div class="subjects">
       ${Object.keys(SUBJECTS).map((k) => `<button class="subj ${sel.subj === k ? "on" : ""}" data-subj="${k}" id="subj-${k}" style="--sc:${SUBJECTS[k].c}">${SUBJECTS[k].name}</button>`).join("")}
     </div>
-    <h2 class="sec">2. Mời Gấu chọn đề</h2>
+    ${isTA ? "" : `<h2 class="sec">2. Mời Gấu chọn đề</h2>
     <div class="modes">
       ${["bai", "kttx", "gk", "ck"].map((k) => `
         <button class="mode ${sel.mode === k ? "on" : ""}" data-mode="${k}" id="mode-${k}">
           <span class="mode-ico">${ICON[k]}</span>
           <span class="mode-name">${MODES[k].name}${k === "kttx" ? ` <em class="count">${dl.length} bài</em>` : ""}</span>
         </button>`).join("")}
-    </div>
+    </div>`}
     ${body}
   </section>
 
   <section class="tools">
     <button class="tool" id="btn-stats">${ICON.chart}<span><b>Thống kê & lịch sử điểm</b><small>${store.hist.length} lượt đã làm</small></span></button>
-    <button class="tool" id="btn-print" ${sel.mode === "bai" || (tab === "dc" || (tab === "pick" ? !picks.length : !scope.length)) ? "disabled" : ""}>${ICON.print}<span><b>Tải đề Word để in</b><small>${sel.mode === "bai" ? "Bấm biểu tượng máy in cạnh từng bài" : "Đề " + MODES[sel.mode].name.toLowerCase() + ", kèm đáp án"}</small></span></button>
+    <button class="tool" id="btn-print" ${isTA || sel.mode === "bai" || (tab === "dc" || (tab === "pick" ? !picks.length : !scope.length)) ? "disabled" : ""}>${ICON.print}<span><b>Tải đề Word để in</b><small>${sel.mode === "bai" ? "Bấm biểu tượng máy in cạnh từng bài" : "Đề " + MODES[sel.mode].name.toLowerCase() + ", kèm đáp án"}</small></span></button>
   </section>
   <p class="foot"><span id="sync" class="sync">Đang kiểm tra…</span><span>${BANK.length} câu hỏi · ${LESSONS.length} bài</span></p>
   <p class="toast" id="toast" hidden></p>`;
@@ -852,7 +869,7 @@ function renderQuiz() {
     <p class="fuse-total">Câu này tối đa ${qSec(q)} giây · cả bài còn tối đa <b id="fuse-total">${mmss(restSec(s) + sec)}</b></p>`}
     <article class="qcard">
       <div class="qtags"><span class="tag" style="background:${subj.c}">${esc(lesShort(LES[q.les]))}</span>${q.vd ? `<span class="tag tag-vd">Liên hệ thực tế</span>` : ""}<span class="tag-type">${TYPE_LABEL[q.t]}</span></div>
-      <h2 class="qtext">Câu ${s.i + 1}. ${esc(q.q)}</h2>${q.img ? `<div class="qimg"><img src="${q.img}" alt="Hình minh họa"></div>` : ""}
+      ${q.ctx ? `<div class="qctx">${esc(q.ctx)}</div>` : ""}<h2 class="qtext">Câu ${s.i + 1}. ${esc(q.q).replace(/\n/g, "<br>")}</h2>${q.img ? `<div class="qimg"><img src="${q.img}" alt="Hình minh họa"></div>` : ""}
       ${body}
     </article>
     ${lock ? `<p class="lock-note">Câu này đã hết giờ nên con chỉ xem lại được, không sửa được nữa.</p>` : ""}
@@ -1130,7 +1147,7 @@ function renderReview(t) {
     ${items.length ? `<ol class="rv-list">${items.map((x, i) => {
       const r = gradeOne(x.q, x.a);
       return `<li class="${r.ok ? "ok" : "bad"}">
-        <p class="rv-q"><span class="rv-mark">${r.ok ? "✓" : "✗"}</span><b>Câu ${i + 1}.</b> ${esc(x.q.q).replace(/\n/g, "<br>")}</p>${x.q.img ? `<div class="qimg"><img src="${x.q.img}" alt="Hình minh họa"></div>` : ""}
+        <p class="rv-q"><span class="rv-mark">${r.ok ? "✓" : "✗"}</span><b>Câu ${i + 1}.</b> ${esc(x.q.q).replace(/\n/g, "<br>")}</p>${x.q.ctx && (i === 0 || items[i - 1].q.ctx !== x.q.ctx) ? `<div class="qctx">${esc(x.q.ctx)}</div>` : ""}${x.q.img ? `<div class="qimg"><img src="${x.q.img}" alt="Hình minh họa"></div>` : ""}
         ${x.q.t === "mc" ? `<ul class="rv-opts">${x.q.opts.map((o, j) => `<li class="${j === x.q.ans ? "right" : ""} ${j === x.a && j !== x.q.ans ? "picked" : ""}"><b>${"ABCD"[j]}</b> ${esc(o)}</li>`).join("")}</ul>${x.a == null ? `<p class="small">Con chưa chọn đáp án.</p>` : ""}`
         : x.q.t === "tf" ? `<ul class="rv-opts">${x.q.st.map((st, j) => { const mine = x.a ? x.a[j] : null; const okj = mine === st[1]; return `<li class="${okj ? "right" : mine == null ? "" : "tf-bad"}"><b>${"abcd"[j]})</b> ${esc(st[0])} <small>— đáp án: <b>${st[1] ? "Đúng" : "Sai"}</b>${mine == null ? " · con chưa chọn" : okj ? "" : " · con chọn " + (mine ? "Đúng" : "Sai")}</small></li>`; }).join("")}</ul>`
         : `<p class="small">Con trả lời: <b>${x.a ? esc(x.a) : "(bỏ trống)"}</b> · Đáp án: <b>${esc(x.q.a[0])}</b></p>`}
@@ -1297,8 +1314,8 @@ const fmt2 = (x) => (Math.round(x * 100) / 100).toLocaleString("vi-VN", { maximu
 /* ================= XUẤT ĐỀ WORD (.docx, Times New Roman 13) ================= */
 const xe = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 function para(text, o = {}) {
-  const runs = (Array.isArray(text) ? text : [[text, o.b]]).map(([t, b]) =>
-    `<w:r><w:rPr>${b ? "<w:b/>" : ""}<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/><w:sz w:val="26"/></w:rPr><w:t xml:space="preserve">${xe(t)}</w:t></w:r>`).join("");
+  const runs = (Array.isArray(text) ? text : [[text, o.b]]).flatMap(([t, b]) => String(t).split(/(⟨[^⟩]*⟩)/).filter((x) => x !== "").map((x) => [x, b])).map(([t, b]) => { const u = /^⟨.*⟩$/.test(t); if (u) t = t.slice(1, -1);
+    return `<w:r><w:rPr>${b ? "<w:b/>" : ""}${u ? '<w:u w:val="single"/>' : ""}<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/><w:sz w:val="26"/></w:rPr><w:t xml:space="preserve">${xe(t)}</w:t></w:r>`; }).join("");
   return `<w:p><w:pPr>${o.center ? '<w:jc w:val="center"/>' : ""}<w:spacing w:before="${o.before || 0}" w:after="${o.after || 40}" w:line="276" w:lineRule="auto"/>${o.ind ? `<w:ind w:left="${o.ind}"/>` : ""}${o.keep ? "<w:keepNext/>" : ""}</w:pPr>${runs}</w:p>`;
 }
 const pageBreak = '<w:p><w:r><w:br w:type="page"/></w:r></w:p>';
@@ -1313,20 +1330,23 @@ async function exportDocx(mode, subj, lesId, pickIds, setNo) {
   if (!qs.length) return;
   const key = setNo ? "set-" + subj + setNo : mode === "bai" ? "bai-" + lesId : mode + "-" + subj + (mode === "kttx" ? "" : "-hk" + store.hk);
   const no = setNo ? setNo % 100 : (store.pr[key] || 0) + 1;
-  const title = setNo ? "Đề ôn tập " + (setNo > 100 ? "cuối" : "giữa") + " kì " + DC_NAME[subj] + " – Đề số " + (setNo % 100) : docTitle(mode, subj, lesId, no, pickIds);
+  const title = setNo && subj === "ta" ? "Đề ôn tập Tiếng Anh – " + getSet(subj, setNo).name : setNo ? "Đề ôn tập " + (setNo > 100 ? "cuối" : "giữa") + " kì " + DC_NAME[subj] + " – Đề số " + (setNo % 100) : docTitle(mode, subj, lesId, no, pickIds);
   const essays = setNo ? getSet(subj, setNo).essays.map((id) => ESSAYS[id]) : [];
   const parts = { mc: qs.filter((q) => q.t === "mc"), tf: qs.filter((q) => q.t === "tf"), sa: qs.filter((q) => q.t === "sa") };
   let body = para(title, { b: 1, center: 1, after: 160 });
-  let n = 0; const keyLines = [];
+  let n = 0, lastCtx = null; const keyLines = [];
   const wts = setNo ? getSet(subj, setNo).weights : null;
-  if (setNo) body += para("I. TRẮC NGHIỆM (" + (wts && getSet(subj, setNo).tnPts || 7) + " điểm)", { b: 1, before: 120, keep: 1 });
+  if (setNo && subj !== "ta") body += para("I. TRẮC NGHIỆM (" + (wts && getSet(subj, setNo).tnPts || 7) + " điểm)", { b: 1, before: 120, keep: 1 });
   const heads = setNo ? { mc: "Phần 1. Trắc nghiệm nhiều phương án lựa chọn" + (wts ? " (mỗi câu " + wts.mc.toLocaleString("vi-VN") + " điểm)" : ""), tf: "Phần 2. Trắc nghiệm đúng – sai" + (wts ? (wts.tfLinear ? " (mỗi câu có 4 ý a, b, c, d; mỗi ý đúng " + (wts.tf / 4).toLocaleString("vi-VN") + " điểm)" : " (mỗi câu " + fmt1(wts.tf) + " điểm; mỗi câu có 4 ý a, b, c, d)") : ""), sa: "Phần 3. Điền khuyết / trả lời ngắn" } : { mc: "PHẦN I. Câu trắc nghiệm nhiều phương án lựa chọn", tf: "PHẦN II. Câu trắc nghiệm đúng – sai", sa: "PHẦN III. Câu trắc nghiệm trả lời ngắn" };
-  ["mc", "tf", "sa"].forEach((t) => {
-    if (!parts[t].length) return;
-    body += para(heads[t], { b: 1, before: 120, keep: 1 });
-    parts[t].forEach((q) => {
+  (setNo && getSet(subj, setNo).exact ? [null] : ["mc", "tf", "sa"]).forEach((t0) => {
+    const list = t0 ? parts[t0] : qs;
+    if (!list.length) return;
+    if (t0) body += para(heads[t0], { b: 1, before: 120, keep: 1 });
+    list.forEach((q) => { const t = q.t;
       n++;
-      body += para([["Câu " + n + ". ", true], [q.q, false]], { before: 60, keep: 1 });
+      if (q.ctx && q.ctx !== lastCtx) body += para(q.ctx, { before: 80, keep: 1 });
+      lastCtx = q.ctx;
+      String(q.q).split("\n").forEach((ln, j) => (body += j ? para(ln, { ind: 360, keep: 1 }) : para([["Câu " + n + ". ", true], [ln, false]], { before: 60, keep: 1 })));
       if (t === "mc") { q.opts.forEach((o, i) => (body += para("ABCD"[i] + ". " + o, { ind: 360, keep: i < 3 }))); keyLines.push(n + ". " + "ABCD"[q.ans]); }
       if (t === "tf") { q.st.forEach((s, i) => (body += para("abcd"[i] + ") " + s[0], { ind: 360, keep: i < 3 }))); keyLines.push(n + ". " + q.st.map((s, i) => "abcd"[i] + "-" + (s[1] ? "Đ" : "S")).join(", ")); }
       if (t === "sa") { body += para("Trả lời: ………………………", { ind: 360 }); keyLines.push(n + ". " + q.a[0]); }
@@ -1360,7 +1380,7 @@ async function exportDocx(mode, subj, lesId, pickIds, setNo) {
     zip.file("word/styles.xml", '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman" w:eastAsia="Times New Roman"/><w:sz w:val="26"/><w:szCs w:val="26"/><w:lang w:val="vi-VN"/></w:rPr></w:rPrDefault></w:docDefaults></w:styles>');
     zip.file("word/document.xml", doc);
     const blob = await zip.generateAsync({ type: "blob" });
-    const base = setNo ? ({ ls: "Su-Dia", kh: "KHTN", cn: "Cong-nghe", gd: "GDCD", th: "Tin-hoc", to: "Toan" }[subj]) + "-De-cuong-" + (setNo > 100 ? "cuoi" : "giua") + "-ki-De-" + (setNo % 100) : mode === "bai" ? SUBJECTS[subj].short + "-" + lesShort(LES[lesId]) : SUBJECTS[subj].short + "-" + MODES[mode].name;
+    const base = setNo && subj === "ta" ? "Tieng-Anh-" + getSet(subj, setNo).name.replace(/[^A-Za-z0-9]+/g, "-") : setNo ? ({ ls: "Su-Dia", kh: "KHTN", cn: "Cong-nghe", gd: "GDCD", th: "Tin-hoc", to: "Toan", ta: "Tieng-Anh" }[subj]) + "-De-cuong-" + (setNo > 100 ? "cuoi" : "giua") + "-ki-De-" + (setNo % 100) : mode === "bai" ? SUBJECTS[subj].short + "-" + lesShort(LES[lesId]) : SUBJECTS[subj].short + "-" + MODES[mode].name;
     const fname = plain(base).replace(/[^A-Za-z0-9]+/g, "-").replace(/^-|-$/g, "") + "-de-" + no + ".docx";
     await dl.save({ filename: fname, data: blob });
     if (!setNo) store.pr[key] = no;
