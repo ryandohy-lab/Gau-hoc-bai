@@ -5,6 +5,7 @@ const SUBJECTS = {
   cn: { name: "Công nghệ", short: "Công nghệ", c: "var(--c-cn)" },
   gd: { name: "Giáo dục công dân", short: "GDCD", c: "var(--c-gd)" },
   th: { name: "Tin học", short: "Tin học", c: "var(--c-th)" },
+  to: { name: "Toán", short: "Toán", c: "var(--c-to)" },
 };
 const MODES = {
   bai: { name: "Ôn bài nào", desc: "20 câu · bài đó + ôn lại bài trước" },
@@ -16,8 +17,8 @@ const MODES = {
 };
 const PASS = 5; // điểm tối thiểu để hoàn thành một bài
 // Bài đã học trên lớp (mặc định do phụ huynh báo ngày 31/10/2026); chỉnh được trên trang.
-const LEARNED_DEFAULT = { ls_s: "s10", ls_d: "d13", kh: "k20", cn: "c5", gd: "g3", th: "t4" };
-const TRACKS = { ls: [["ls_s", "Lịch sử"], ["ls_d", "Địa lí"]], kh: [["kh", ""]], cn: [["cn", ""]], gd: [["gd", ""]], th: [["th", ""]] };
+const LEARNED_DEFAULT = { ls_s: "s10", ls_d: "d13", kh: "k20", cn: "c5", gd: "g3", th: "t4", to: "m7" };
+const TRACKS = { ls: [["ls_s", "Lịch sử"], ["ls_d", "Địa lí"]], kh: [["kh", ""]], cn: [["cn", ""]], gd: [["gd", ""]], th: [["th", ""]], to: [["to", ""]] };
 const LESSON_TOTAL = 20; // số câu một lượt ôn theo bài
 const LESSON_OWN_MAX = 14; // tối đa số câu của chính bài đó, còn lại ôn bài trước
 const EXAM_MIN = 45; // phút làm bài cho mỗi đề ôn giữa kì (tab Đề cương)
@@ -25,7 +26,8 @@ const EXAM_MIN_BY = { ls: 60 }; // Sử – Địa: 60 phút theo đề cương
 const exMin = (s) => (s && EXAM_MIN_BY[s.subj]) || EXAM_MIN;
 const QSEC = 60; // giây tối đa cho câu chọn đáp án và trả lời ngắn
 const QSEC_TF = 120; // giây tối đa cho câu đúng – sai (4 ý)
-const qSec = (q) => (q && q.t === "tf" ? QSEC_TF : QSEC);
+const QSEC_TO = 120; // Toán: 2 phút mỗi câu vì cần tính toán
+const qSec = (q) => (q && q.t === "tf" ? QSEC_TF : q && q.s === "to" ? QSEC_TO : QSEC);
 const restSec = (s) => s.qs.reduce((n, q, j) => n + (j === s.i ? 0 : s.left ? Math.max(0, Math.ceil(s.left[j] / 1000)) : j > s.i ? qSec(q) : 0), 0);
 const TYPE_LABEL = { mc: "Chọn 1 đáp án đúng", tf: "Chọn Đúng hoặc Sai cho từng ý", sa: "Điền đáp án ngắn" };
 const BY_ID = Object.fromEntries(BANK.map((q) => [q.id, q]));
@@ -298,9 +300,9 @@ const shuffle = (arr) => { const a = arr.slice(); for (let i = a.length - 1; i >
 const dayKey = (t) => { const d = new Date(t); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
 const fmt1 = (x) => (Math.round(x * 10) / 10).toLocaleString("vi-VN");
 const reduceMotion = () => window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-const lesNum = (l) => { const m = l.title.match(/^Bài (\d+)/); return m ? m[1] : "?"; };
+const lesNum = (l) => { const m = l.title.match(/^(?:Bài|Chủ đề) (\d+)/); return m ? m[1] : "?"; };
 const lesName = (l) => l.title.replace(/^Bài \d+\.\s*/, "");
-const lesShort = (l) => (l.s === "ls" ? (l.part === "Lịch sử" ? "Sử " : "Địa ") : "") + "Bài " + lesNum(l);
+const lesShort = (l) => (l.s === "ls" ? (l.part === "Lịch sử" ? "Sử " : "Địa ") : "") + (l.s === "to" ? "Chủ đề " : "Bài ") + lesNum(l);
 const hkStages = (mode, hk) => (mode === "gk" ? [hk === 1 ? 1 : 3] : hk === 1 ? [1, 2] : [3, 4]);
 const doneLessons = (subj) => LESSONS.filter((l) => l.s === subj && (store.done[l.id] || 0) >= PASS);
 const trackOf = (l) => (l.s === "ls" ? (l.part === "Lịch sử" ? "ls_s" : "ls_d") : l.s);
@@ -323,15 +325,15 @@ function scopeLessons(mode, subj) {
   return learned.length ? learned : range;
 }
 const DC_SETS = { gd: typeof GD_GK_SETS !== "undefined" ? GD_GK_SETS : null, ls: typeof LS_GK_SETS !== "undefined" ? LS_GK_SETS : null, th: typeof TH_GK_SETS !== "undefined" ? TH_GK_SETS : null, cn: typeof CN_GK_SETS !== "undefined" ? CN_GK_SETS : null, kh: typeof KH_GK_SETS !== "undefined" ? KH_GK_SETS : null };
-const DC_NAME = { gd: "Giáo dục công dân", ls: "Lịch sử và Địa lí", th: "Tin học", cn: "Công nghệ", kh: "Khoa học tự nhiên" };
-const CK_SETS = { ls: typeof LS_CK_SETS !== "undefined" ? LS_CK_SETS : null, kh: typeof KH_CK_SETS !== "undefined" ? KH_CK_SETS : null, cn: typeof CN_CK_SETS !== "undefined" ? CN_CK_SETS : null };
+const DC_NAME = { gd: "Giáo dục công dân", ls: "Lịch sử và Địa lí", th: "Tin học", cn: "Công nghệ", kh: "Khoa học tự nhiên", to: "Toán" };
+const CK_SETS = { ls: typeof LS_CK_SETS !== "undefined" ? LS_CK_SETS : null, kh: typeof KH_CK_SETS !== "undefined" ? KH_CK_SETS : null, cn: typeof CN_CK_SETS !== "undefined" ? CN_CK_SETS : null, to: typeof TO_CK_SETS !== "undefined" ? TO_CK_SETS : null };
 const setsFor = (mode, subj) => (mode === "ck" ? CK_SETS[subj] : DC_SETS[subj]);
 const getSet = (subj, no) => (no > 100 ? (CK_SETS[subj] || [])[no - 101] : (DC_SETS[subj] || [])[no - 1]);
-const setLabel = (no) => (no > 100 ? "Đề cương cuối kì" : "Đề cương giữa kì") + " · Đề " + (no % 100);
+const setLabel = (no, subj) => (subj === "to" ? "Đề ôn thi cuối kì" : no > 100 ? "Đề cương cuối kì" : "Đề cương giữa kì") + " · Đề " + (no % 100);
 const hasDC = (mode, subj) => store.hk === 1 && ((mode === "gk" && !!DC_SETS[subj]) || (mode === "ck" && !!CK_SETS[subj]));
 const setSubjOf = (h) => h.setSubj || "gd";
 const tabOf = (mode) => { const t = sel.tabs && sel.tabs[mode]; if (t === "dc" && hasDC(mode, sel.subj)) return "dc"; return t === "pick" ? "pick" : "all"; };
-const setQuestions = (subj, no) => shuffle(getSet(subj, no).mc.map((id) => BY_ID[id]).filter(Boolean)).sort((a, b) => ({ mc: 0, tf: 1, sa: 2 }[a.t] - { mc: 0, tf: 1, sa: 2 }[b.t])).map(prepare);
+const setQuestions = (subj, no) => (getSet(subj, no).keepOrder ? (x) => x : shuffle)(getSet(subj, no).mc.map((id) => BY_ID[id]).filter(Boolean)).sort((a, b) => ({ mc: 0, tf: 1, sa: 2 }[a.t] - { mc: 0, tf: 1, sa: 2 }[b.t])).map(prepare);
 const pickKey = (mode, subj) => mode + "-" + subj;
 
 function streak() {
@@ -528,7 +530,7 @@ function renderHome() {
   let body = "";
   if (sel.mode === "bai") {
     body = `<div class="sec-row"><h2 class="sec">3. Chọn bài</h2>${hkToggle}</div>
-      <p class="hint">Mỗi lượt 20 câu: câu của bài đó và vài câu ôn lại bài trước. Mỗi câu tối đa ${QSEC / 60} phút, câu đúng – sai (4 ý) ${QSEC_TF / 60} phút. Đạt từ ${PASS} điểm là hoàn thành bài. Biểu tượng máy in để tải đề Word.</p>
+      <p class="hint">Mỗi lượt 20 câu: câu của bài đó và vài câu ôn lại bài trước. Mỗi câu tối đa ${(sel.subj === "to" ? QSEC_TO : QSEC) / 60} phút, câu đúng – sai (4 ý) ${QSEC_TF / 60} phút. Đạt từ ${PASS} điểm là hoàn thành bài. Biểu tượng máy in để tải đề Word.</p>
       ${lessonListHTML()}`;
   } else {
     const n = sel.mode === "kttx" ? 20 : sel.mode === "gk" ? 25 : 30;
@@ -537,19 +539,19 @@ function renderHome() {
     const tabs = `<div class="tabs ${hasDC(sel.mode, sel.subj) ? "tabs3" : ""}" role="tablist">
         <button role="tab" class="${tab === "all" ? "on" : ""}" data-tab="all" id="tab-all" aria-selected="${tab === "all"}">${isK ? "Tất cả bài đã học" : hasDC(sel.mode, sel.subj) ? "Bài đã học" : "Theo bài đã học"} <em>${scope.length}</em></button>
         <button role="tab" class="${tab === "pick" ? "on" : ""}" data-tab="pick" id="tab-pick" aria-selected="${tab === "pick"}">${hasDC(sel.mode, sel.subj) ? "Chọn bài" : "Chọn theo bài"}${picks.length ? ` <em>${picks.length}</em>` : ""}</button>
-        ${hasDC(sel.mode, sel.subj) ? `<button role="tab" class="${tab === "dc" ? "on" : ""}" data-tab="dc" id="tab-dc" aria-selected="${tab === "dc"}">Đề cương <em>5</em></button>` : ""}
+        ${hasDC(sel.mode, sel.subj) ? `<button role="tab" class="${tab === "dc" ? "on" : ""}" data-tab="dc" id="tab-dc" aria-selected="${tab === "dc"}">Đề cương <em>${setsFor(sel.mode, sel.subj).length}</em></button>` : ""}
       </div>`;
     const head = `<div class="sec-row"><h2 class="sec">3. Phạm vi ${isK ? "kiểm tra" : "ôn"}</h2>${isK && tab === "all" ? "" : hkToggle}</div>${tabs}`;
     if (tab === "dc") {
       body = `${head}
-        <p class="hint">5 đề ôn theo đề cương ${sel.mode === "ck" ? "cuối" : "giữa"} kì I của trường, cấu trúc như đề thật: trắc nghiệm (${setsFor(sel.mode, sel.subj)[0].tnPts || 7} điểm) và tự luận (${setsFor(sel.mode, sel.subj)[0].essayPts || 3} điểm)${sel.subj === "ls" ? ", gồm cả phần Lịch sử và Địa lí" : ""}. Làm xong phần trắc nghiệm, con làm tự luận rồi xem gợi ý để tự chấm.</p>
+        ${sel.subj === "to" ? `<p class="hint">10 đề ôn thi cuối kì I, mỗi đề gồm 8 câu trắc nghiệm của đề ôn thi. Mỗi câu tối đa ${QSEC_TO / 60} phút, chấm theo đáp án của đề, thang điểm 10.</p>` : `<p class="hint">5 đề ôn theo đề cương ${sel.mode === "ck" ? "cuối" : "giữa"} kì I của trường, cấu trúc như đề thật: trắc nghiệm (${setsFor(sel.mode, sel.subj)[0].tnPts || 7} điểm) và tự luận (${setsFor(sel.mode, sel.subj)[0].essayPts || 3} điểm)${sel.subj === "ls" ? ", gồm cả phần Lịch sử và Địa lí" : ""}. Làm xong phần trắc nghiệm, con làm tự luận rồi xem gợi ý để tự chấm.</p>`}
         <ul class="sets">${setsFor(sel.mode, sel.subj).map((st) => {
           const hs = store.hist.filter((h) => h.set === st.no && setSubjOf(h) === sel.subj);
           const best = hs.length ? Math.max(...hs.map((h) => scoreOf(h))) : null;
           return `<li class="set ${best !== null && best >= PASS ? "ok" : ""}">
             <button class="set-main" data-set="${st.no}" id="set-${st.no}">
               <span class="set-no">${best !== null && best >= PASS ? ICON.check : st.no % 100}</span>
-              <span class="set-title"><b>Đề số ${st.no % 100}</b><small>${st.mc.length} câu trắc nghiệm · ${st.essays.length} câu tự luận</small></span>
+              <span class="set-title"><b>Đề số ${st.no % 100}</b><small>${st.mc.length} câu trắc nghiệm${st.essays.length ? " · " + st.essays.length + " câu tự luận" : ""}</small></span>
               <span class="les-state">${best === null ? "Chưa làm" : "Cao nhất " + fmt1(best) + " đ · " + hs.length + " lượt"}</span>
             </button>
             <button class="les-print" data-setprint="${st.no}" id="setprint-${st.no}" aria-label="Tải Đề số ${st.no % 100} dạng Word">${ICON.print}</button>
@@ -660,6 +662,7 @@ function toast(msg) {
 /* ================= LÀM BÀI ================= */
 function startSet(subj, no) {
   const st = getSet(subj, no);
+  if (!st.essays.length) { startSession(no > 100 ? "ck" : "gk", subj, setQuestions(subj, no), null, null, { set: no }); return; }
   startSession(no > 100 ? "ck" : "gk", subj, setQuestions(subj, no), null, null, { set: no, essays: st.essays.map((id) => ESSAYS[id]), weights: st.weights || null, tfLinear: !!st.tfLinear, tnPts: st.tnPts || 7, essayPts: st.essayPts || 3, exam: true, essayAns: st.essays.map(() => "") });
 }
 function startSession(mode, subj, qs, lesId, pickIds, extra) {
@@ -673,7 +676,7 @@ function startSession(mode, subj, qs, lesId, pickIds, extra) {
 const pagesOf = (s) => s.qs.length + (s.exam ? s.essays.length : 0);
 function quizTitle(s) {
   if (s.les) return lesShort(LES[s.les]) + " · " + SUBJECTS[s.subj].short;
-  if (s.set) return setLabel(s.set);
+  if (s.set) return setLabel(s.set, s.subj);
   if (s.pick) return MODES[s.mode].name + " · " + s.pick.length + " bài · " + SUBJECTS[s.subj].short;
   return MODES[s.mode].name + " · " + SUBJECTS[s.subj].short;
 }
@@ -836,7 +839,7 @@ function renderQuiz() {
     <p class="fuse-total">Câu này tối đa ${qSec(q)} giây · cả bài còn tối đa <b id="fuse-total">${mmss(restSec(s) + sec)}</b></p>`}
     <article class="qcard">
       <div class="qtags"><span class="tag" style="background:${subj.c}">${esc(lesShort(LES[q.les]))}</span>${q.vd ? `<span class="tag tag-vd">Liên hệ thực tế</span>` : ""}<span class="tag-type">${TYPE_LABEL[q.t]}</span></div>
-      <h2 class="qtext">Câu ${s.i + 1}. ${esc(q.q)}</h2>
+      <h2 class="qtext">Câu ${s.i + 1}. ${esc(q.q)}</h2>${q.img ? `<div class="qimg"><img src="${q.img}" alt="Hình minh họa"></div>` : ""}
       ${body}
     </article>
     ${lock ? `<p class="lock-note">Câu này đã hết giờ nên con chỉ xem lại được, không sửa được nữa.</p>` : ""}
@@ -1005,7 +1008,7 @@ function renderResult() {
       <h2 class="sec">Các câu cần làm lại (${wrong.length})</h2>
       <ol class="wrong-list">
         ${wrong.map(({ q, i, r }) => `<li><span class="tag" style="background:${SUBJECTS[q.s].c}">${esc(lesShort(LES[q.les]))}</span>
-          <p><b>Câu ${i + 1}.</b> ${esc(q.q)}</p>
+          <p><b>Câu ${i + 1}.</b> ${esc(q.q)}</p>${q.img ? `<div class="qimg"><img src="${q.img}" alt="Hình minh họa"></div>` : ""}
           ${q.t === "tf" ? `<p class="small">Con đúng ${r.k}/4 ý.</p>` : ""}
           <p class="small">Con trả lời: ${s.timeout && s.timeout[i] ? "<b class=\"late-txt\">Hết giờ, chưa trả lời</b>" : esc(ansText(q, s.ans[i]))}</p>
           <p class="small reveal" hidden>Đáp án đúng: <b>${esc(rightText(q))}</b></p></li>`).join("")}
@@ -1114,7 +1117,7 @@ function renderReview(t) {
     ${items.length ? `<ol class="rv-list">${items.map((x, i) => {
       const r = gradeOne(x.q, x.a);
       return `<li class="${r.ok ? "ok" : "bad"}">
-        <p class="rv-q"><span class="rv-mark">${r.ok ? "✓" : "✗"}</span><b>Câu ${i + 1}.</b> ${esc(x.q.q).replace(/\n/g, "<br>")}</p>
+        <p class="rv-q"><span class="rv-mark">${r.ok ? "✓" : "✗"}</span><b>Câu ${i + 1}.</b> ${esc(x.q.q).replace(/\n/g, "<br>")}</p>${x.q.img ? `<div class="qimg"><img src="${x.q.img}" alt="Hình minh họa"></div>` : ""}
         ${x.q.t === "mc" ? `<ul class="rv-opts">${x.q.opts.map((o, j) => `<li class="${j === x.q.ans ? "right" : ""} ${j === x.a && j !== x.q.ans ? "picked" : ""}"><b>${"ABCD"[j]}</b> ${esc(o)}</li>`).join("")}</ul>${x.a == null ? `<p class="small">Con chưa chọn đáp án.</p>` : ""}`
         : x.q.t === "tf" ? `<ul class="rv-opts">${x.q.st.map((st, j) => { const mine = x.a ? x.a[j] : null; const okj = mine === st[1]; return `<li class="${okj ? "right" : mine == null ? "" : "tf-bad"}"><b>${"abcd"[j]})</b> ${esc(st[0])} <small>— đáp án: <b>${st[1] ? "Đúng" : "Sai"}</b>${mine == null ? " · con chưa chọn" : okj ? "" : " · con chọn " + (mine ? "Đúng" : "Sai")}</small></li>`; }).join("")}</ul>`
         : `<p class="small">Con trả lời: <b>${x.a ? esc(x.a) : "(bỏ trống)"}</b> · Đáp án: <b>${esc(x.q.a[0])}</b></p>`}
@@ -1130,7 +1133,7 @@ function renderReview(t) {
 }
 function histLabel(h) {
   if (h.les && LES[h.les]) return lesShort(LES[h.les]);
-  if (h.set) return setLabel(h.set).replace(" · ", " – ");
+  if (h.set) return setLabel(h.set, h.setSubj || h.s).replace(" · ", " – ");
   if (h.pick && MODES[h.m]) return MODES[h.m].name + " (" + h.pick + " bài)";
   return MODES[h.m] ? MODES[h.m].name : h.m;
 }
@@ -1344,7 +1347,7 @@ async function exportDocx(mode, subj, lesId, pickIds, setNo) {
     zip.file("word/styles.xml", '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman" w:eastAsia="Times New Roman"/><w:sz w:val="26"/><w:szCs w:val="26"/><w:lang w:val="vi-VN"/></w:rPr></w:rPrDefault></w:docDefaults></w:styles>');
     zip.file("word/document.xml", doc);
     const blob = await zip.generateAsync({ type: "blob" });
-    const base = setNo ? ({ ls: "Su-Dia", kh: "KHTN", cn: "Cong-nghe", gd: "GDCD", th: "Tin-hoc" }[subj]) + "-De-cuong-" + (setNo > 100 ? "cuoi" : "giua") + "-ki-De-" + (setNo % 100) : mode === "bai" ? SUBJECTS[subj].short + "-" + lesShort(LES[lesId]) : SUBJECTS[subj].short + "-" + MODES[mode].name;
+    const base = setNo ? ({ ls: "Su-Dia", kh: "KHTN", cn: "Cong-nghe", gd: "GDCD", th: "Tin-hoc", to: "Toan" }[subj]) + "-De-cuong-" + (setNo > 100 ? "cuoi" : "giua") + "-ki-De-" + (setNo % 100) : mode === "bai" ? SUBJECTS[subj].short + "-" + lesShort(LES[lesId]) : SUBJECTS[subj].short + "-" + MODES[mode].name;
     const fname = plain(base).replace(/[^A-Za-z0-9]+/g, "-").replace(/^-|-$/g, "") + "-de-" + no + ".docx";
     await dl.save({ filename: fname, data: blob });
     if (!setNo) store.pr[key] = no;

@@ -9,7 +9,7 @@
   --surface: #FFFFFF; --ink: #1B2650; --muted: #5B6585; --line: #E3E7F2;
   --accent: #F6B73C; --accent-ink: #B9721A; --accent-soft: rgba(246,183,60,.22);
   --good: #1E9E6A; --bad: #D9483B; --good-soft: #E3F6EE; --bad-soft: #FCE9E6;
-  --c-ls: #E2683C; --c-kh: #1E9E6A; --c-cn: #7B57E0; --c-gd: #D9467A; --c-th: #2F78E0;
+  --c-ls: #E2683C; --c-kh: #1E9E6A; --c-cn: #7B57E0; --c-gd: #D9467A; --c-th: #2F78E0; --c-to: #0F8F9C;
   --shadow: 0 1px 0 rgba(27,38,80,.06), 0 8px 24px -12px rgba(27,38,80,.25);
   --f-display: "Baloo 2", "Be Vietnam Pro", system-ui, sans-serif;
   --f-body: "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -19,14 +19,14 @@
   --surface: #1B2347; --ink: #EEF1FB; --muted: #A6AFCF; --line: #2C3762;
   --accent: #F6B73C; --accent-ink: #F8C766; --accent-soft: rgba(246,183,60,.18);
   --good: #4CCB95; --bad: #FF7A6B; --good-soft: rgba(76,203,149,.14); --bad-soft: rgba(255,122,107,.14);
-  --c-ls: #F07E52; --c-kh: #3BB985; --c-cn: #9677F0; --c-gd: #EC6494; --c-th: #5A97F0;
+  --c-ls: #F07E52; --c-kh: #3BB985; --c-cn: #9677F0; --c-gd: #EC6494; --c-th: #5A97F0; --c-to: #2EB4C1;
   --shadow: 0 1px 0 rgba(0,0,0,.3), 0 10px 26px -12px rgba(0,0,0,.6); color-scheme: dark; } }
 :root[data-theme="dark"] {
   --bg: #121834; --grid: #1A2246; --grid-b: #232D5A; --margin: #6B3550;
   --surface: #1B2347; --ink: #EEF1FB; --muted: #A6AFCF; --line: #2C3762;
   --accent: #F6B73C; --accent-ink: #F8C766; --accent-soft: rgba(246,183,60,.18);
   --good: #4CCB95; --bad: #FF7A6B; --good-soft: rgba(76,203,149,.14); --bad-soft: rgba(255,122,107,.14);
-  --c-ls: #F07E52; --c-kh: #3BB985; --c-cn: #9677F0; --c-gd: #EC6494; --c-th: #5A97F0;
+  --c-ls: #F07E52; --c-kh: #3BB985; --c-cn: #9677F0; --c-gd: #EC6494; --c-th: #5A97F0; --c-to: #2EB4C1;
   --shadow: 0 1px 0 rgba(0,0,0,.3), 0 10px 26px -12px rgba(0,0,0,.6); color-scheme: dark; }
 
 * { box-sizing: border-box; }
@@ -61,6 +61,8 @@ h1, h2 { margin: 0; text-wrap: balance; }
 .chip { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px 5px 8px; border-radius: 99px; background: var(--surface); border: 1.5px solid var(--line); font-size: 14px; color: var(--muted); }
 .chip b { color: var(--ink); font-variant-numeric: tabular-nums; }
 .chip svg { width: 18px; height: 18px; }
+.qimg { margin: 4px 0 10px; text-align: center; }
+.qimg img { max-width: 100%; max-height: 220px; height: auto; background: #fff; border-radius: 10px; padding: 6px; }
 .chip-fire svg { color: var(--c-ls); } .chip-star svg { color: var(--accent); } .chip svg { color: var(--good); }
 
 /* Week strip */
