@@ -18,7 +18,7 @@ const MODES = {
 };
 const PASS = 5; // điểm tối thiểu để hoàn thành một bài
 // Bài đã học trên lớp (mặc định do phụ huynh báo ngày 31/10/2026); chỉnh được trên trang.
-const LEARNED_DEFAULT = { ls_s: "s10", ls_d: "d13", kh: "k20", cn: "c5", gd: "g3", th: "t4", to: "m7", ta: "e5" };
+const LEARNED_DEFAULT = { ls_s: "s10", ls_d: "d13", kh: "k20", cn: "c5", gd: "g5", th: "t4", to: "m7", ta: "e5" };
 const TRACKS = { ls: [["ls_s", "Lịch sử"], ["ls_d", "Địa lí"]], kh: [["kh", ""]], cn: [["cn", ""]], gd: [["gd", ""]], th: [["th", ""]], to: [["to", ""]], ta: [["ta", ""]] };
 const LESSON_TOTAL = 20; // số câu một lượt ôn theo bài
 const LESSON_OWN_MAX = 14; // tối đa số câu của chính bài đó, còn lại ôn bài trước
@@ -327,7 +327,7 @@ function scopeLessons(mode, subj) {
 }
 const DC_SETS = { gd: typeof GD_GK_SETS !== "undefined" ? GD_GK_SETS : null, ls: typeof LS_GK_SETS !== "undefined" ? LS_GK_SETS : null, th: typeof TH_GK_SETS !== "undefined" ? TH_GK_SETS : null, cn: typeof CN_GK_SETS !== "undefined" ? CN_GK_SETS : null, kh: typeof KH_GK_SETS !== "undefined" ? KH_GK_SETS : null };
 const DC_NAME = { gd: "Giáo dục công dân", ls: "Lịch sử và Địa lí", th: "Tin học", cn: "Công nghệ", kh: "Khoa học tự nhiên", to: "Toán", ta: "Tiếng Anh" };
-const CK_SETS = { ls: typeof LS_CK_SETS !== "undefined" ? LS_CK_SETS : null, kh: typeof KH_CK_SETS !== "undefined" ? KH_CK_SETS : null, cn: typeof CN_CK_SETS !== "undefined" ? CN_CK_SETS : null, to: typeof TO_CK_SETS !== "undefined" ? TO_CK_SETS : null, ta: typeof TA_SETS !== "undefined" ? TA_SETS : null };
+const CK_SETS = { gd: typeof GD_CK_SETS !== "undefined" ? GD_CK_SETS : null, ls: typeof LS_CK_SETS !== "undefined" ? LS_CK_SETS : null, kh: typeof KH_CK_SETS !== "undefined" ? KH_CK_SETS : null, cn: typeof CN_CK_SETS !== "undefined" ? CN_CK_SETS : null, to: typeof TO_CK_SETS !== "undefined" ? TO_CK_SETS : null, ta: typeof TA_SETS !== "undefined" ? TA_SETS : null };
 const setsFor = (mode, subj) => (mode === "ck" ? CK_SETS[subj] : DC_SETS[subj]);
 const getSet = (subj, no) => (no > 100 ? (CK_SETS[subj] || [])[no - 101] : (DC_SETS[subj] || [])[no - 1]);
 const setLabel = (no, subj) => (subj === "ta" && getSet(subj, no) ? "Tiếng Anh · " + getSet(subj, no).name : null) || (subj === "to" ? "Đề ôn thi cuối kì" : no > 100 ? "Đề cương cuối kì" : "Đề cương giữa kì") + " · Đề " + (no % 100);
